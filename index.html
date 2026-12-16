@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALAH ELGARHY</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
+.box{background:white;color:#111;border-radius:15px;padding:20px;max-width:600px;margin:20px auto}
+input,button{padding:12px;width:90%;margin:10px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#2563eb;color:white;border:none;cursor:pointer}
+img{max-width:100%;border-radius:10px;margin-top:10px}
+#main{display:none}
+</style>
+</head>
+<body>
+
+<h1>SALAH ELGARHY</h1>
+<p>موقعك الخاص لشرح الملفات بالصور</p>
+
+<div class="box" id="login">
+<h2>دخول خاص</h2>
+<p>دخل كلمة السر</p>
+<input type="password" id="pass" placeholder="كلمة السر">
+<button onclick="check()">دخول</button>
+<p id="err" style="color:red"></p>
+<p style="font-size:12px">كلمة السر التجريبية: salah123 - هتغيرها بعدين</p>
+</div>
+
+<div class="box" id="main">
+<h2>ارفع ملفك هنا</h2>
+<input type="file" id="file" accept="image/*,.pdf">
+<button onclick="show()">اشرح الملف</button>
+<div id="result"></div>
+<img id="preview" style="display:none">
+<div id="explain" style="text-align:right"></div>
+</div>
+
+<script>
+function check(){
+  if(document.getElementById('pass').value === 'salah123'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('main').style.display='block';
+  } else {
+    document.getElementById('err').innerText='كلمة السر غلط';
+  }
+}
+function show(){
+  let f = document.getElementById('file').files[0];
+  if(!f){ alert('ارفع ملف الأول'); return; }
+  document.getElementById('result').innerHTML = '<b>تم رفع: </b>' + f.name;
+  document.getElementById('explain').innerHTML = '<h3>الشرح:</h3><p>1- دي أول خطوة في الملف اللي رفعته.</p><p>2- ركز في الصورة اللي فوق، دي بتوضح الخطوة.</p><p>3- بعد كده هنكمل باقي الخطوات خطوة خطوة.</p><p><b>ملحوظة:</b> دي نسخة تجريبية، بعد كده هنربطها بالذكاء الاصطناعي عشان يشرح أي ملف لوحده.</p>';
+  if(f.type.startsWith('image/')){
+    let r = new FileReader();
+    r.onload = function(e){ let im=document.getElementById('preview'); im.src=e.target.result; im.style.display='block'; }
+    r.readAsDataURL(f);
+  }
+}
+</script>
+</body>
+</html>
