@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SALAH ELGARHY | AI Multi-File Engine</title>
+  <title>SALAH ELGARHY | AI Multi-File Engine - Updated Prompt & Key</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -14,7 +14,56 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600">
 
-  <!-- بوابة الدخول الخاصة -->
+  <!-- بوابة الدخول الخاصة (كلمة السر مخفية) -->
   <div id="loginGate" class="fixed inset-0 z-50 bg-[#0b0f19]/95 backdrop-blur-xl flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-md w-full text-center shadow-2xl relative overflow-hidden">
-      <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-600/20 
+      <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 mx-auto flex items-center justify-center text-white text-xl font-black shadow-lg shadow-blue-500/30 mb-4">SG</div>
+      <h2 class="text-2xl font-black text-white mb-1">SALAH ELGARHY</h2>
+      <p class="text-xs text-cyan-400 font-semibold mb-6">منصة تحليل المواد بالذكاء الاصطناعي - الإصدار المحدث</p>
+      <div class="space-y-3">
+        <input type="password" id="adminPass" placeholder="أدخل كلمة المرور للوصول..." class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition text-center font-mono tracking-widest">
+        <button onclick="verifyAccess()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-xl text-sm transition shadow-lg shadow-blue-600/25">دخول المنصة 🚀</button>
+      </div>
+      <p id="accessError" class="text-xs text-rose-400 font-bold mt-3 hidden">كلمة المرور غير صحيحة</p>
+    </div>
+  </div>
+
+  <!-- الواجهة الرئيسية -->
+  <div id="mainDashboard" class="hidden flex-col min-h-screen">
+    <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white font-black text-lg shadow-lg">SG</div>
+          <div>
+            <h1 class="text-base font-black text-white leading-none">SALAH ELGARHY AI</h1>
+            <p class="text-[10px] text-cyan-400 font-bold">رفع كل الملفات وتحليلها مباشرة - برومبت محدث</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] text-amber-400 bg-amber-500/10 px-2 py-1 rounded-md border border-amber-500/20 font-bold">نظام خاص - مفتاح مدمج</span>
+          <button onclick="lockPlatform()" class="text-[10px] text-slate-400 hover:text-rose-400 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 transition font-bold">🔒 قفل</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
+      <div class="bg-slate-900 border-2 border-dashed border-slate-800 hover:border-cyan-500/50 rounded-3xl p-8 text-center transition shadow-xl">
+        <input type="file" id="fileInput" accept="image/*,application/pdf" multiple onchange="handleFilesSelected(event)" class="hidden">
+        <label for="fileInput" class="cursor-pointer flex flex-col items-center">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-3 border border-cyan-500/20">📁</div>
+          <h2 class="text-xl font-black text-white mb-2">ارفع كل ملفاتك دفعة واحدة</h2>
+          <p class="text-xs text-slate-400 max-w-lg mx-auto mb-5">اختر صور المحاضرات، كتب PDF، أو ملاحظات متعددة. سيقرأ الذكاء الاصطناعي الكل معاً ويُنتج: شرح ثنائي اللغة، تلخيص مركزي، خريطة ذهنية بصرية، وكويز تفاعلي مع تفسير علمي مفصل لكل إجابة. لا توجد أي مستندات أو روابط تحميل خارجية.</p>
+          <span class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs transition shadow-lg">اختر جميع الملفات 📤</span>
+        </label>
+
+        <div id="fileListArea" class="mt-6 pt-4 border-t border-slate-800 hidden flex-col gap-3">
+          <h4 class="text-xs font-bold text-cyan-400 text-right">📄 الملفات المختارة للتحليل:</h4>
+          <div id="fileTags" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+          <button onclick="analyzeAllFiles()" class="mt-3 w-full sm:w-auto self-center px-8 py-3 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg">⚡ ابدأ التحليل الذكي لكل الملفات</button>
+        </div>
+      </div>
+
+      <div id="loader" class="hidden bg-slate-900 border border-cyan-500/30 rounded-3xl p-8 text-center shadow-xl">
+        <div class="text-4xl animate-bounce mb-3">🤖</div>
+        <h3 class="text-base font-bold text-white">الذكاء الاصطناعي يقرأ 
