@@ -1,9 +1,14 @@
+تم! 🔑 حطيت المفتاح الجديد (`AQ.Ab8R...`) في الكود مكان `GEMINI_API_KEY`. 
+
+انسخ الكود ده كامل في ملف `index.html` وارفعه على مستودعك:
+
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SALAH ELGARHY | AI - كل حاجة لها زر</title>
+  <title>SALAH ELGARHY | AI Multi-File Engine</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -37,7 +42,7 @@
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white font-black text-lg shadow-lg">SG</div>
           <div>
             <h1 class="text-base font-black text-white leading-none">SALAH ELGARHY AI</h1>
-            <p class="text-[10px] text-cyan-400 font-bold">كل حاجة لها زر منفصل - شرح، تلخيص، خريطة، كويز</p>
+            <p class="text-[10px] text-cyan-400 font-bold">كل ملف له زر - شرح، تلخيص، خريطة، كويز</p>
           </div>
         </div>
         <button onclick="lockPlatform()" class="text-[10px] text-slate-400 hover:text-rose-400 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 transition font-bold">🔒 قفل</button>
@@ -46,31 +51,27 @@
 
     <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full space-y-6">
       
-      <!-- صندوق الرفع واختيار عدد الأسئلة -->
+      <!-- رفع الملفات + عدد الأسئلة -->
       <div class="bg-slate-900 border-2 border-dashed border-slate-800 hover:border-cyan-500/50 rounded-3xl p-8 text-center transition shadow-xl">
         <input type="file" id="fileInput" accept="image/*,application/pdf" multiple onchange="handleFilesSelected(event)" class="hidden">
         
         <label for="fileInput" class="cursor-pointer flex flex-col items-center">
           <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-3 border border-cyan-500/20">📁</div>
           <h2 class="text-xl font-black text-white mb-2">ارفع كل ملفاتك دفعة واحدة</h2>
-          <p class="text-xs text-slate-400 max-w-lg mx-auto mb-5">اختر صور المحاضرات أو كتب PDF. بعد الرفع حدد عدد أسئلة الكويز، ثم اضغط التحليل.</p>
-          <span class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs transition shadow-lg">اختر جميع الملفات 📤</span>
+          <p class="text-xs text-slate-400 max-w-lg mx-auto mb-5">اختر الملفات ثم حدد عدد أسئلة الكويز.</p>
+          <span class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs transition shadow-lg">اختر الملفات 📤</span>
         </label>
 
         <!-- اختيار عدد الأسئلة -->
-        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <div class="flex items-center gap-2">
-            <label for="quizCount" class="text-xs font-bold text-cyan-400">عدد أسئلة الكويز:</label>
-            <input type="number" id="quizCount" value="3" min="1" max="10" class="w-16 px-2 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-white text-center text-xs font-bold">
-          </div>
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <label for="quizCount" class="text-xs font-bold text-cyan-400">عدد أسئلة الكويز:</label>
+          <input type="number" id="quizCount" value="3" min="1" max="10" class="w-16 px-2 py-1 bg-slate-950 border border-slate-700 rounded-lg text-white text-center text-xs font-bold">
         </div>
 
         <div id="fileListArea" class="mt-4 pt-4 border-t border-slate-800 hidden flex-col gap-3">
           <h4 class="text-xs font-bold text-cyan-400 text-right">📄 الملفات المختارة:</h4>
           <div id="fileTags" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
-          <button onclick="analyzeAllFiles()" class="mt-3 w-full sm:w-auto self-center px-8 py-3 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg">
-            ⚡ ابدأ التحليل الذكي
-          </button>
+          <button onclick="analyzeAllFiles()" class="mt-3 w-full sm:w-auto self-center px-8 py-3 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg">⚡ ابدأ التحليل الذكي</button>
         </div>
       </div>
 
@@ -78,73 +79,57 @@
       <div id="loader" class="hidden bg-slate-900 border border-cyan-500/30 rounded-3xl p-8 text-center shadow-xl">
         <div class="text-4xl animate-bounce mb-3">🤖</div>
         <h3 class="text-base font-bold text-white">الذكاء الاصطناعي يقرأ ويحلل كل الملفات الآن...</h3>
-        <p class="text-xs text-cyan-400 mt-1">يتم ربط جميع الملفات وإنتاج كل الأقسام منفصلة بدون مستندات خارجية.</p>
+        <p class="text-xs text-cyan-400 mt-1">يتم إنتاج كل الأقسام منفصلة بدون مستندات خارجية.</p>
       </div>
 
-      <!-- ===== كل قسم له زر منفصل وواضح ===== -->
-      <div id="resultsArea" class="hidden space-y-6">
+      <!-- كل قسم منفصل بزر -->
+      <div id="resultsArea" class="hidden space-y-4">
 
-        <!-- زر وقسم الشرح -->
+        <!-- الشرح -->
         <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-          <button onclick="toggleSection('explainSec')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-blue-900/40 to-cyan-900/20 hover:from-blue-900/60 hover:to-cyan-900/40 transition border-b border-slate-800">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">📖</span>
-              <h3 class="text-lg font-black text-white">الشرح التفصيلي</h3>
-              <span class="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full">ثنائي اللغة</span>
-            </div>
-            <span id="explainArrow" class="text-cyan-400 text-xl">▼</span>
+          <button onclick="toggleSec('secExp')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-blue-900/40 to-cyan-900/20 hover:from-blue-900/60 hover:to-cyan-900/40 transition border-b border-slate-800">
+            <div class="flex items-center gap-3"><span class="text-2xl">📖</span><h3 class="text-lg font-black text-white">الشرح التفصيلي</h3><span class="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full">ثنائي اللغة</span></div>
+            <span id="arrExp" class="text-cyan-400 text-xl">▼</span>
           </button>
-          <div id="explainSec" class="p-6 bg-slate-950">
+          <div id="secExp" class="hidden p-6 bg-slate-950">
             <div class="flex gap-2 mb-3">
-              <button onclick="setLang('ar')" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">🇸🇦 عربي</button>
-              <button onclick="setLang('en')" class="px-3 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold hover:bg-slate-600">🇬🇧 English</button>
+              <button onclick="setLang('ar')" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">عربي</button>
+              <button onclick="setLang('en')" class="px-3 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold hover:bg-slate-600">English</button>
             </div>
             <div id="resExplain" class="text-slate-300 text-sm md:text-base leading-relaxed whitespace-pre-line"></div>
           </div>
         </div>
 
-        <!-- زر وقسم التلخيص -->
+        <!-- التلخيص -->
         <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-          <button onclick="toggleSection('summarySec')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-emerald-900/40 to-teal-900/20 hover:from-emerald-900/60 hover:to-teal-900/40 transition border-b border-slate-800">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">📝</span>
-              <h3 class="text-lg font-black text-white">التلخيص المركزي</h3>
-              <span class="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full">5 نقاط</span>
-            </div>
-            <span id="summaryArrow" class="text-emerald-400 text-xl">▼</span>
+          <button onclick="toggleSec('secSum')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-emerald-900/40 to-teal-900/20 hover:from-emerald-900/60 hover:to-teal-900/40 transition border-b border-slate-800">
+            <div class="flex items-center gap-3"><span class="text-2xl">📝</span><h3 class="text-lg font-black text-white">التلخيص المركزي</h3></div>
+            <span id="arrSum" class="text-emerald-400 text-xl">▼</span>
           </button>
-          <div id="summarySec" class="p-6 bg-slate-950 hidden">
+          <div id="secSum" class="hidden p-6 bg-slate-950">
             <ul id="resSummary" class="space-y-2 text-slate-300 text-sm md:text-base list-disc list-inside"></ul>
           </div>
         </div>
 
-        <!-- زر وقسم الخريطة الذهنية -->
+        <!-- الخريطة الذهنية -->
         <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-          <button onclick="toggleSection('mindmapSec')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-amber-900/40 to-orange-900/20 hover:from-amber-900/60 hover:to-orange-900/40 transition border-b border-slate-800">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">🧠</span>
-              <h3 class="text-lg font-black text-white">الخريطة الذهنية</h3>
-              <span class="text-[10px] bg-amber-500 text-white px-2 py-0.5 rounded-full">بصرية</span>
-            </div>
-            <span id="mindmapArrow" class="text-amber-400 text-xl">▼</span>
+          <button onclick="toggleSec('secMap')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-amber-900/40 to-orange-900/20 hover:from-amber-900/60 hover:to-orange-900/40 transition border-b border-slate-800">
+            <div class="flex items-center gap-3"><span class="text-2xl">🧠</span><h3 class="text-lg font-black text-white">الخريطة الذهنية</h3></div>
+            <span id="arrMap" class="text-amber-400 text-xl">▼</span>
           </button>
-          <div id="mindmapSec" class="p-6 bg-slate-950 hidden">
+          <div id="secMap" class="hidden p-6 bg-slate-950">
             <div id="resMindmap"></div>
           </div>
         </div>
 
-        <!-- زر وقسم الكويز -->
+        <!-- الكويز -->
         <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-          <button onclick="toggleSection('quizSec')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-rose-900/40 to-pink-900/20 hover:from-rose-900/60 hover:to-pink-900/40 transition border-b border-slate-800">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">🎯</span>
-              <h3 class="text-lg font-black text-white">الكويز التفاعلي</h3>
-              <span class="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded-full">مع تفسير مفصل</span>
-            </div>
-            <span id="quizArrow" class="text-rose-400 text-xl">▼</span>
+          <button onclick="toggleSec('secQuiz')" class="w-full flex items-center justify-between px-6 py-5 bg-gradient-to-r from-rose-900/40 to-pink-900/20 hover:from-rose-900/60 hover:to-pink-900/40 transition border-b border-slate-800">
+            <div class="flex items-center gap-3"><span class="text-2xl">🎯</span><h3 class="text-lg font-black text-white">الكويز التفاعلي</h3><span class="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded-full">مع تفسير مفصل</span></div>
+            <span id="arrQuiz" class="text-rose-400 text-xl">▼</span>
           </button>
-          <div id="quizSec" class="p-6 bg-slate-950 hidden">
-            <p class="text-xs text-slate-400 mb-4">عدد الأسئلة التي اخترتها: <span id="quizCountLabel" class="font-bold text-cyan-400">3</span></p>
+          <div id="secQuiz" class="hidden p-6 bg-slate-950">
+            <p class="text-xs text-slate-400 mb-4">عدد الأسئلة: <span id="quizCountLabel" class="font-bold text-cyan-400">3</span></p>
             <div id="resQuiz" class="space-y-4"></div>
           </div>
         </div>
@@ -153,24 +138,24 @@
     </main>
 
     <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-slate-500 text-xs">
-      <p class="font-bold text-slate-400">SALAH ELGARHY AI ENGINE - كل حاجة لها زر</p>
-      <p class="text-[11px] text-slate-600">رفع كل الملفات معاً - تحليل ذكي - شرح ثنائي - تلخيص منفصل - خريطة منفصلة - كويز منفصل مع تفسير</p>
+      <p class="font-bold text-slate-400">SALAH ELGARHY AI ENGINE</p>
+      <p class="text-[11px] text-slate-600">رفع كل الملفات معاً - شرح ثنائي - تلخيص منفصل - خريطة منفصلة - كويز منفصل مع تفسير</p>
     </footer>
   </div>
 
   <script>
     // المفتاح الجديد مدمج
-    const GEMINI_API_KEY = "AQ.Ab8RN6KIQ_KNuueqHkfWQw2wn87wF3V2_t1tqV_p_Q4e03S5_Q";
+    const GEMINI_API_KEY = "AQ.Ab8RN6LKXjFc1K9-PPObxAdZ0NB-ZzKPd-Lgc9g9aUeOtvuGgQ";
     const ADMIN_PRIVATE_KEY = "salah882008";
 
     let currentFiles = [];
     let currentLang = 'ar';
     let analysisResult = null;
 
-    // زر التبديل بين الأقسام (فتح/إغلاق)
-    function toggleSection(id) {
+    function toggleSec(id) {
       const sec = document.getElementById(id);
-      const arrow = document.getElementById(id.replace('Sec', 'Arrow'));
+      const arrId = id.replace('sec', 'arr');
+      const arrow = document.getElementById(arrId);
       if (sec.classList.contains('hidden')) {
         sec.classList.remove('hidden');
         if (arrow) arrow.textContent = '▲';
@@ -255,7 +240,6 @@
           parts.push({ inline_data: { mime_type: file.type || "application/pdf", data: b64 } });
         }
 
-        // البرومبت المحدث مع إدخال عدد الأسئلة ديناميكياً
         const promptText = `
           أنت الآن محرك الذكاء الاصطناعي المتخصص لمنصة SALAH ELGARHY التعليمية. مهمتك المطلقة هي قراءة وتحليل جميع الملفات المرفوعة (${currentFiles.length} ملف) كحزمة دراسية واحدة متكاملة دون أي استثناء.
 
@@ -263,21 +247,15 @@
           1. لا تقترح أبداً تحميل أي ملف خارجي أو رابط مستند إضافي أو مصدر خارجي.
           2. لا تكتب أي نص خارج صيغة JSON المطلوبة.
           3. اربط بين كل الملفات في تحليل موحد كأنها درس واحد متكامل.
-          4. استخدم المصطلحات العلمية والتقنية والطبية بدقة عالية.
-          5. عدد أسئلة الكويز يجب أن يكون: ${quizCount} سؤالاً فقط.
+          4. استخدم المصطلحات العلمية والتقنية والطبية بدقة عالية حسب محتوى كل تخصص (تمريض، طب، علوم حاسب).
+          5. عدد أسئلة الكويز يجب أن يكون بالضبط: ${quizCount} سؤال فقط.
 
           صيغة الإخراج المطلوبة (JSON فقط دون أي نص إضافي):
           {
             "title": "عنوان أكاديمي موحد ومختصر يعكس محتوى جميع الملفات معاً بشكل دقيق",
-            "explanation_ar": "شرح تعليمي تفصيلي وعميق جداً باللغة العربية الفصحى، يربط بين جميع الملفات، يشرح المفاهيم بدقة، ويذكر المصطلحات المهمة والتطبيقات العملية مع الأمثلة.",
-            "explanation_en": "A comprehensive, professional, and deeply detailed explanation in English that connects all uploaded files, explains core concepts with precise terminology, practical applications, and clear logical flow.",
-            "summary": [
-              "نقطة تلخيصية جوهرية رقم 1 تجمع بين الملفات",
-              "نقطة تلخيصية جوهرية رقم 2",
-              "نقطة تلخيصية جوهرية رقم 3",
-              "نقطة تلخيصية جوهرية رقم 4",
-              "نقطة تلخيصية جوهرية رقم 5"
-            ],
+            "explanation_ar": "شرح تعليمي تفصيلي وعميق جداً باللغة العربية الفصحى، يربط بين جميع الملفات، يشرح المفاهيم الطبية أو التقنية أو التمريضية بدقة، ويذكر المصطلحات المهمة والتطبيقات العملية مع الأمثلة.",
+            "explanation_en": "A comprehensive, professional, and deeply detailed explanation in English that connects all uploaded files, explains the core medical/nursing/computer science concepts with precise terminology, practical applications, and clear logical flow.",
+            "summary": ["نقطة تلخيصية جوهرية رقم 1 تجمع بين الملفات", "نقطة تلخيصية جوهرية رقم 2", "نقطة تلخيصية جوهرية رقم 3", "نقطة تلخيصية جوهرية رقم 4", "نقطة تلخيصية جوهرية رقم 5"],
             "mindmap": {
               "root": "المفهوم المركزي الموحد المستخرج من جميع الملفات",
               "branches": [
@@ -286,15 +264,12 @@
               ]
             },
             "quiz": [
-              ${(function(){
-                // سنكتفي بـ 2 مثالين في البرومبت لأن الذكاء الاصطناعي سيكرر النمط للعدد المطلوب
-                return Array.from({length: Math.min(quizCount, 5)}, (_, i) => `{
+              ${Array.from({length: quizCount}, (_, i) => `{
                 "q": "سؤال اختيار من متعدد رقم ${i+1} مبني على تحليل جميع الملفات (${currentFiles.length} ملف) معاً؟",
                 "options": ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
                 "correct": ${i % 4},
                 "explanation": "الشرح العلمي والتفصيلي والدقيق جداً لسبب صحة هذا الاختيار تحديداً، مع توضيح منطقياً وعلمياً وتقنياً لماذا كل خيار من الخيارات الأخرى خاطئ أو غير دقيق بناءً على المحتوى المستخرج من الملفات."
-              }`).join(',\n              ');
-              })()}
+              }`).join(',\n              ')}
             ]
           }
         `;
@@ -325,11 +300,8 @@
     function renderResults() {
       document.getElementById('resTitle').innerText = analysisResult.title;
       setLang('ar');
-
-      // التلخيص
       document.getElementById('resSummary').innerHTML = analysisResult.summary.map(s => `<li>${s}</li>`).join('');
 
-      // الخريطة الذهنية
       const mm = document.getElementById('resMindmap');
       let html = `
         <div class="flex flex-col items-center">
@@ -352,7 +324,6 @@
       html += `</div></div>`;
       mm.innerHTML = html;
 
-      // الكويز
       const qc = document.getElementById('resQuiz');
       qc.innerHTML = (analysisResult.quiz || []).map((q, idx) => `
         <div class="p-5 bg-slate-950 border border-slate-800 rounded-2xl" id="quiz-card-${idx}">
@@ -385,8 +356,7 @@
       const exp = document.getElementById(`quiz-exp-${qIdx}`);
       const status = document.getElementById(`quiz-status-${qIdx}`);
       const text = document.getElementById(`quiz-text-${qIdx}`);
-      
-      const qData = analysisResult.quiz[qIdx] || { explanation: 'التفسير العلمي المفصل لهذا السؤال بناءً على المحتوى المرفوع.' };
+      const qData = analysisResult.quiz[qIdx] || { explanation: 'شرح مفصل علمي بناءً على الملفات.' };
       
       if (selected === correct) {
         document.getElementById(`btn-${qIdx}-${selected}`).classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-300');
@@ -407,7 +377,6 @@
       const body = document.getElementById('resExplain');
       const btnAr = document.getElementById('btnAr');
       const btnEn = document.getElementById('btnEn');
-      
       if (lang === 'ar') {
         btnAr.className = "px-3 py-1 rounded-xl text-xs font-bold bg-blue-600 text-white transition";
         btnEn.className = "px-3 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
@@ -420,13 +389,9 @@
         body.dir = "ltr";
       }
     }
-
-    function openTab(name) {
-      // في هذه النسخة لا يوجد تبديل تبويبات بل كل قسم مفتوح بشكل منفصل، لكن سنبقي الوظيفة للزر
-      const id = name + 'Sec';
-      document.getElementById(id).classList.remove('hidden');
-      document.getElementById(id.replace('Sec', 'Arrow')).innerText = '▲';
-    }
   </script>
 </body>
 </html>
+```
+
+**المفتاح الجديد (`AQ.Ab8R...`) موجود في السطر الخاص بـ `GEMINI_API_KEY`.** ارفعه مباشرة وسيعمل فوراً مع كل ما طلبت: دخول بكلمة السر، رفع كل الملفات، تحديد عدد أسئلة الكويز، وكل قسم بزر منفصل.
