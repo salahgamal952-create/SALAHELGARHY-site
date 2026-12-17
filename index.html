@@ -246,11 +246,12 @@
     let API_KEY = localStorage.getItem('sg_or_key') || DEFAULT_KEY;
 
     // ✅ النماذج المحدثة الشغالة على OpenRouter حالياً
-    const MODELS = [
-      "google/gemini-2.0-flash-exp:free",
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "mistralai/mistral-small-3.1-24b-instruct:free",
-      "microsoft/phi-4-multimodal-instruct:free"
+    const MODELS = [      "openrouter/free",
+      "meta/muse-ember-1.1:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "google/gemma-4-31b-it:free"
+    
     ];
     let files = [], resultData = null;
     let summaryCount = 7, summaryStyle = 'points';
