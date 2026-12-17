@@ -1,4 +1,16 @@
-ها هو الكود الكامل مرة واحدة — البرومبت مدمج بداخله، المفتاح الجديد، وكل الـ 20 ميزة:
+تمام يا صلاح! 💪 هبعتلك **الكود الكامل بالبرومبت الشامل الجديد** — شرح تفصيلي لكل كلمة وصفحة **مع صور توضيحية** بتتجاب تلقائياً لكل جزء من الشرح (باستخدام Unsplash المجانية — من غير API ولا فلوس).
+
+---
+
+### 🆕 الجديد في النسخة دي:
+1. **برومبت "التشريح الكامل":** كل مصطلح يتعريف، كل خطوة تتشرح بالتفصيل، أمثلة واقعية لكل نقطة.
+2. **📸 صور توضيحية تلقائية:** الشرح بييجي مقسّم لأجزاء، وكل جزء بيظهر معاه **صورة توضيحية حقيقية** ليها علاقة بالمحتوى (قلب، رنين، تمريض، برمجة... إلخ).
+3. **16000 توكن** — مفيش شرح يتقطع.
+4. كل المميزات القديمة زي ما هي.
+
+---
+
+### 💻 الكود الكامل النهائي (`index.html`) — امسح القديم وحط ده:
 
 ```html
 <!DOCTYPE html>
@@ -38,6 +50,8 @@
     @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 20px rgba(168,85,247,.4);} 50% { box-shadow: 0 0 50px rgba(168,85,247,.7);} }
     .branch-line { position: relative; }
     .branch-line::before { content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 2px; height: 14px; background: linear-gradient(#22d3ee, transparent); box-shadow: 0 0 10px #22d3ee; }
+    .expl-img { border-radius: 1.25rem; border: 1px solid rgba(148,163,184,.15); box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: transform .4s ease; }
+    .expl-img:hover { transform: scale(1.02); }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-deep); }
     ::-webkit-scrollbar-thumb { background: linear-gradient(#22d3ee, #8b5cf6); border-radius: 10px; }
@@ -66,7 +80,7 @@
   <div id="keyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,.85); backdrop-filter: blur(12px);">
     <div class="glass-strong rounded-3xl p-8 max-w-md w-full shadow-2xl fade-up border border-slate-700/50">
       <h3 class="font-bold text-white text-lg mb-3">🔑 مفتاح OpenRouter</h3>
-      <p class="text-xs text-slate-400 leading-relaxed mb-4">المفتاح الجديد مدمج وشغال. للتغيير الصق مفتاحاً جديداً هنا:</p>
+      <p class="text-xs text-slate-400 leading-relaxed mb-4">المفتاح مدمج وشغال. للتغيير الصق مفتاحاً جديداً هنا:</p>
       <input type="password" id="keyInput" placeholder="sk-or-v1-..." class="w-full px-4 py-4 bg-black/50 border border-slate-700 rounded-xl text-white text-xs mb-4 focus:outline-none focus:border-cyan-400 font-mono" dir="ltr">
       <div class="flex gap-3">
         <button onclick="saveKey()" class="flex-1 py-4 rounded-xl text-xs font-bold text-white btn-glow" style="background: linear-gradient(135deg,#06b6d4,#3b82f6);">حفظ 🚀</button>
@@ -100,10 +114,10 @@
       <div class="text-center fade-up">
         <div class="inline-flex items-center gap-2 text-[11px] font-bold text-cyan-300 glass px-5 py-2 rounded-full mb-6 border border-cyan-500/20">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          مدعوم بـ OpenRouter • نماذج مجانية شغالة
+          شرح تفصيلي شامل بالصور التوضيحية 📸
         </div>
         <h2 class="text-4xl md:text-5xl font-black leading-tight mb-4">ارفع. <span class="grad-text">حلّل.</span> اتقن.</h2>
-        <p class="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">فيديو صوتي ثنائي اللغة بدون تقطيع 🎬 • شرح تفصيلي باللغتين 📖 • تلخيص مخصص 📝 • خريطة ذهنية 🧠 • كويز من اختيارك 🎯</p>
+        <p class="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">شرح موسّع لكل كلمة وصفحة مع صور توضيحية 📸 • فيديو صوتي ثنائي اللغة 🎬 • تلخيص مخصص 📝 • خريطة ذهنية 🧠 • كويز 🎯</p>
       </div>
 
       <div id="keyStatusBox" class="hidden p-5 rounded-2xl text-xs font-bold fade-up border-l-4"></div>
@@ -115,12 +129,12 @@
           <div class="w-24 h-24 rounded-3xl flex items-center justify-center text-5xl mb-6 glass group-hover:scale-110 transition-transform duration-500" style="background: linear-gradient(135deg, rgba(34,211,238,.1), rgba(59,130,246,.1));">📁</div>
           <h3 class="text-2xl font-black text-white mb-3">اسحب ملفاتك هنا</h3>
           <p class="text-xs text-slate-400 max-w-md mx-auto mb-3 leading-relaxed">صور محاضرات • كتب PDF • ملاحظات — بتتحلل كلها مع بعض</p>
-          <p class="text-[10px] text-emerald-400 mb-6">⚡ ضغط تلقائي للصور لتحليل أسرع</p>
+          <p class="text-[10px] text-emerald-400 mb-6">⚡ ضغط تلقائي للصور + شرح مفصّل بالصور</p>
           <span class="btn-glow px-10 py-4 rounded-2xl text-slate-950 font-black text-sm uppercase tracking-wider" style="background: linear-gradient(135deg, #22d3ee, #3b82f6);">اختر الملفات 📤</span>
         </label>
         <div id="fileListArea" class="mt-8 pt-6 border-t border-slate-800/50 hidden flex-col gap-5">
           <div id="fileTags" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-          <button onclick="analyzeAllFiles()" class="btn-glow w-full sm:w-auto self-center px-12 py-5 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider pulse-glow" style="background: linear-gradient(135deg, #fbbf24, #f97316);">⚡ ابدأ التحليل الذكي</button>
+          <button onclick="analyzeAllFiles()" class="btn-glow w-full sm:w-auto self-center px-12 py-5 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider pulse-glow" style="background: linear-gradient(135deg, #fbbf24, #f97316);">⚡ ابدأ التحليل الشامل</button>
         </div>
       </div>
 
@@ -157,7 +171,6 @@
         <!-- لوحة الفيديو -->
         <div id="videoPanel" class="hidden glass rounded-3xl p-6 space-y-5 fade-up border border-rose-500/20">
           <h4 class="font-bold text-rose-400 text-sm">🎬 فيديو الشرح الصوتي — بدون تقطيع:</h4>
-
           <div class="glass rounded-2xl p-4 space-y-3 border border-slate-700/50">
             <div class="flex items-center justify-between">
               <p class="text-xs font-bold text-slate-300">🎙 اختار الصوت:</p>
@@ -166,13 +179,11 @@
             <select id="voiceSelect" class="w-full px-4 py-3 bg-black/50 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-rose-400"></select>
             <p class="text-[10px] text-slate-500">💡 أصوات Google وMicrosoft هي الأقرب للصوت البشري</p>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <button onclick="playAiVideo('ar')" class="btn-glow p-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black">🇸🇦 عربي</button>
             <button onclick="playAiVideo('en')" class="btn-glow p-4 rounded-2xl glass hover:border-blue-400/50 text-white text-xs font-black">🇬🇧 English</button>
             <button onclick="playAiVideo('both')" class="btn-glow p-4 rounded-2xl text-white text-xs font-black pulse-glow" style="background: linear-gradient(135deg,#f43f5e,#a855f7);">🌍 ثنائي اللغة</button>
           </div>
-
           <div id="videoScreen" class="hidden relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl" style="background: linear-gradient(135deg, #0a0f1c, #050811); border: 1px solid rgba(244,63,94,.25);">
             <div class="absolute top-5 right-5 flex items-center gap-3 z-10">
               <span id="videoLangBadge" class="text-white text-[10px] font-black px-4 py-2 rounded-full shadow-lg" style="background: linear-gradient(135deg,#f43f5e,#a855f7);"></span>
@@ -257,12 +268,35 @@
     const DEFAULT_KEY = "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";
     let API_KEY = localStorage.getItem('sg_or_key') || DEFAULT_KEY;
 
-    const MODELS = [
-      "openrouter/free",
+    // ✅ نظام التحقق الذاتي من النماذج الشغالة
+    let MODELS = [];
+    let MODELS_READY = false;
+    const PREFERRED = [
       "google/gemini-2.0-flash-exp:free",
       "meta-llama/llama-3.3-70b-instruct:free",
-      "mistralai/mistral-small-3.1-24b-instruct:free"
+      "google/gemma-3-27b-it:free",
+      "openrouter/free"
     ];
+
+    async function loadAvailableModels() {
+      if (MODELS_READY) return;
+      try {
+        const res = await fetch("https://openrouter.ai/api/v1/models", {
+          headers: { 'Authorization': 'Bearer ' + API_KEY }
+        });
+        const data = await res.json();
+        const freeModels = (data.data || [])
+          .filter(m => m.id.endsWith(':free') || m.id === 'openrouter/free')
+          .map(m => m.id);
+        MODELS = PREFERRED.filter(p => freeModels.includes(p));
+        freeModels.forEach(m => { if (!MODELS.includes(m)) MODELS.push(m); });
+        if (!MODELS.length) MODELS = ["openrouter/free"];
+        MODELS_READY = true;
+      } catch (e) {
+        MODELS = ["openrouter/free", "google/gemini-2.0-flash-exp:free"];
+        MODELS_READY = true;
+      }
+    }
 
     let files = [], resultData = null;
     let summaryCount = 7, summaryStyle = 'points';
@@ -276,13 +310,14 @@
     function closeKeyModal() { document.getElementById('keyModal').classList.add('hidden'); document.getElementById('keyModal').classList.remove('flex'); }
     function saveKey() { const k = document.getElementById('keyInput').value.trim(); if (!k.startsWith('sk-or')) { alert('المفتاح لازم يبدأ بـ sk-or'); return; } API_KEY = k; localStorage.setItem('sg_or_key', k); closeKeyModal(); alert('✅ تم حفظ المفتاح!'); }
 
-    function cancelAnalysis() { if (currentAbort) currentAbort.abort(); hideLoader(); showError("✕ تم إلغاء التحليل. جرب ملفاً أصغر."); }
+    function cancelAnalysis() { if (currentAbort) currentAbort.abort(); hideLoader(); showError("✕ تم إلغاء التحليل."); }
 
-    async function callAI(contentArr, useJson = true, maxTokens = 8000) {
+    async function callAI(contentArr, useJson = true, maxTokens = 16000) {
+      await loadAvailableModels();
       let lastError = "";
       for (const model of MODELS) {
         currentAbort = new AbortController();
-        const timeout = setTimeout(() => currentAbort.abort(), 60000);
+        const timeout = setTimeout(() => currentAbort.abort(), 90000);
         try {
           const el = document.getElementById('loaderStatus');
           if (el) el.innerText = "جاري المعالجة عبر " + model.split('/').pop().replace(':free','') + " ...";
@@ -301,7 +336,7 @@
           lastError = `[${model}] رد فاضي`;
         } catch (e) {
           clearTimeout(timeout);
-          if (e.name === 'AbortError') { lastError = `[${model}] ⏱ مهلة (60 ثانية)`; continue; }
+          if (e.name === 'AbortError') { lastError = `[${model}] ⏱ مهلة`; continue; }
           lastError = `[${model}] ${e.message}`;
         }
       }
@@ -395,9 +430,45 @@
       return JSON.parse(text.slice(start, end + 1));
     }
 
-    const MASTER_PROMPT = `أنت أستاذ جامعي خبير لأكاديمية SALAH ELGARHY. اقرأ الملفات المرفوعة كلها كوحدة واحدة. أجب بـ JSON صالح فقط بدون أي نص خارجه:
-{"title":"عنوان موحد قوي","title_en":"English title","explanation_ar":"شرح عربي احترافي تفصيلي: المفهوم وأهميته، النقاط الأساسية خطوة بخطوة بمصطلحات مزدوجة عربي (English)، التطبيق العملي، الأخطاء الشائعة.","explanation_en":"Detailed professional English explanation.","summary":["7 نقاط جوهرية"],"video_slides":[{"ar":"جملة قصيرة قوية (8-15 كلمة فقط)","en":"Same in English"}],"mindmap":{"root":"المفهوم المركزي","branches":[{"title":"محور","items":["3 عناصر"]},{"title":"محور","items":["3 عناصر"]},{"title":"محور","items":["3 عناصر"]}]},"exam_tips":["3 أسئلة متوقعة بإجاباتها","قيم مهمة للحفظ"]}
-قواعد: video_slides بالظبط 8 شرائح قصيرة جداً | المصطلحات مزدوجة | ممنوع روابط خارجية.`;
+    // ============ 📸 البرومبت الشامل: شرح تفصيلي لكل كلمة + صور توضيحية ============
+    const MASTER_PROMPT = `أنت أستاذ جامعي بارز وخبير تدريس في (التمريض - الطب - علوم الحاسب) لأكاديمية SALAH ELGARHY. مهمتك تشريح كل الملفات المرفوعة بالكامل كأنك بتدرّس طالب لازم يفهم كل كلمة وكل سطر وكل صفحة.
+
+⛔ ممنوع الإيجاز أو الاختصار. المطلوب شرح موسّع مفصّل لكل جزء.
+
+أجب بـ JSON صالح فقط (بدون أي نص خارجه) بهذا الشكل بالضبط:
+
+{
+  "title": "عنوان موحد قوي يجمع كل الملفات",
+  "title_en": "English title",
+  "sections_ar": [
+    {
+      "heading": "عنوان الجزء الأول من الدرس",
+      "text": "شرح تفصيلي موسّع لهذا الجزء بالعربية: تعريف كل مصطلح بمعناه بالعربي و(English)، شرح إيه هو، ليه مهم، إزاي يشتغل خطوة بخطوة، مثال واقعي من المستشفى/المعمل/البرمجة، وإيه اللي يحصل لو حصل خلل فيه.",
+      "img_keyword": "كلمة بحث إنجليزية واحدة فقط تصف صورة توضيحية مناسبة لهذا الجزء (مثل: heart anatomy, MRI scan, stethoscope, nursing, DNA, computer code, neural network)"
+    }
+  ],
+  "explanation_en": "A very detailed and comprehensive English explanation: full introduction, definition of every scientific term, step-by-step deep explanation of every part (what it is, why it matters, how it works, what happens if it fails), real examples for each point, connecting everything into one integrated story, common mistakes in detail. Use line breaks for readability.",
+  "summary": ["نقطة 1","نقطة 2","نقطة 3","نقطة 4","نقطة 5","نقطة 6","نقطة 7"],
+  "video_slides": [
+    {"ar": "جملة شرح قوية (10-20 كلمة)", "en": "Same in English"}
+  ],
+  "mindmap": {
+    "root": "المفهوم المركزي",
+    "branches": [
+      {"title": "المحور الأول", "items": ["فرعي 1","فرعي 2","فرعي 3"]},
+      {"title": "المحور الثاني", "items": ["فرعي 1","فرعي 2","فرعي 3"]},
+      {"title": "المحور الثالث", "items": ["فرعي 1","فرعي 2","فرعي 3"]}
+    ]
+  },
+  "exam_tips": ["سؤال متوقع 1 بإجابته","سؤال متوقع 2 بإجابته","سؤال متوقع 3 بإجابته","أهم القيم والمصطلحات الواجب حفظها حرفياً"]
+}
+
+قواعد صارمة:
+1. sections_ar: قسّم الدرس لـ 5 إلى 8 أجزاء (sections) تغطي كل محتوى الملفات بالترتيب — كل جزء يشرح موضوعاً كاملاً بالتفصيل الممل (لا يقل نص كل جزء عن 6 أسطر حقيقية).
+2. img_keyword لكل جزء: كلمة إنجليزية واحدة أو كلمتين فقط لوصف صورة طبية/علمية/تقنية مرتبطة بمحتوى الجزء.
+3. كل مصطلح علمي يتشرح مرة واحدة على الأقل قبل استخدامه.
+4. video_slides من 10 إلى 14 شريحة بالترتيب المنطقي للدرس.
+5. ممنوع روابط أو مراجع خارجية في النص.`;
 
     async function analyzeAllFiles() {
       if (!files.length) { alert('اختر ملفاً واحداً على الأقل'); return; }
@@ -407,8 +478,8 @@
       document.getElementById('errorBox').classList.add('hidden');
       try {
         const content = await buildContentParts(MASTER_PROMPT);
-        showLoader("الذكاء الاصطناعي بيحلل...");
-        const raw = await callAI(content, true, 8000);
+        showLoader("الذكاء الاصطناعي بيشرّح كل صفحة بالتفصيل...");
+        const raw = await callAI(content, true, 16000);
         resultData = extractJson(raw);
         quizScore = { correct: 0, total: 0 };
         document.getElementById('resTitle').innerText = resultData.title;
@@ -417,6 +488,12 @@
         showSection('explain_ar');
         document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth' });
       } catch (e) { showError(e.message); } finally { hideLoader(); }
+    }
+
+    // 📸 جلب صورة توضيحية من Unsplash (مجاني بدون API)
+    function getIllustrationUrl(keyword) {
+      const kw = encodeURIComponent((keyword || 'medical education').trim());
+      return `https://source.unsplash.com/800x500/?${kw}`;
     }
 
     function loadVoices() {
@@ -597,19 +674,56 @@
       area.scrollIntoView({ behavior: 'smooth' });
     }
 
+    // ============ 📖 عرض الشرح التفصيلي بالصور ============
     function showSection(type) {
       const area = document.getElementById('contentArea');
       if (!resultData) return;
       hidePanels(); stopAiVideo();
-      if (type === 'explain_ar') { area.dir="rtl"; area.innerHTML = `<h4 class="font-bold text-cyan-300 mb-4 text-lg">📖 الشرح التفصيلي (عربي):</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300">${resultData.explanation_ar}</div>`; }
-      if (type === 'explain_en') { area.dir="ltr"; area.innerHTML = `<h4 class="font-bold text-cyan-300 mb-4 text-lg" style="text-align:left">📖 English Explanation:</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300" style="text-align:left">${resultData.explanation_en}</div>`; }
+
+      if (type === 'explain_ar') {
+        area.dir = "rtl";
+        let h = `<h4 class="font-bold text-cyan-300 mb-6 text-lg">📖 الشرح التفصيلي الشامل بالصور التوضيحية:</h4><div class="space-y-8">`;
+        
+        if (resultData.sections_ar && resultData.sections_ar.length) {
+          resultData.sections_ar.forEach((sec, i) => {
+            h += `
+            <div class="glass rounded-2xl overflow-hidden fade-up">
+              <div class="p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="w-9 h-9 rounded-xl text-slate-950 text-sm font-black flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg,#22d3ee,#3b82f6);">${i+1}</span>
+                  <h5 class="font-black text-white text-base md:text-lg">${sec.heading}</h5>
+                </div>
+                <p class="text-sm md:text-base text-slate-300 leading-loose whitespace-pre-line">${sec.text}</p>
+              </div>
+              <div class="px-6 md:px-8 pb-6 md:pb-8">
+                <img src="${getIllustrationUrl(sec.img_keyword)}" alt="${sec.heading}" loading="lazy" class="expl-img w-full max-h-80 object-cover" onerror="this.style.display='none'">
+                <p class="text-[10px] text-slate-500 mt-2 text-center">📸 شكل توضيحي (${i+1}): ${sec.heading}</p>
+              </div>
+            </div>`;
+          });
+        } else {
+          // احتياطي لو النموذج رجّع الشرح القديم
+          h += `<div class="text-sm leading-loose whitespace-pre-line text-slate-300">${resultData.explanation_ar || ''}</div>`;
+        }
+        area.innerHTML = h + `</div>`;
+      }
+
+      if (type === 'explain_en') { 
+        area.dir="ltr"; 
+        area.innerHTML = `<h4 class="font-bold text-cyan-300 mb-4 text-lg" style="text-align:left">📖 Detailed English Explanation:</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300" style="text-align:left">${resultData.explanation_en}</div>`; 
+      }
+
       if (type === 'mindmap') {
         area.dir="rtl";
         let h = `<h4 class="font-bold text-cyan-300 mb-6 text-lg">🧠 الخريطة الذهنية:</h4><div class="flex flex-col items-center"><div class="text-slate-950 font-black px-10 py-4 rounded-2xl shadow-2xl text-base text-center mb-2" style="background: linear-gradient(135deg,#22d3ee,#3b82f6); box-shadow: 0 0 30px rgba(34,211,238,.4);">${resultData.mindmap.root}</div><div class="w-0.5 h-8 bg-gradient-to-b from-cyan-400 to-transparent"></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-4">`;
         resultData.mindmap.branches.forEach(b => { h += `<div class="branch-line glass rounded-2xl p-6 hover:border-cyan-500/40 transition"><div class="font-bold text-cyan-300 text-sm mb-3 border-b border-slate-700/50 pb-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>${b.title}</div>${b.items.map(i => `<div class="text-xs text-slate-300 py-1.5 flex items-center gap-2"><span class="text-cyan-500">•</span>${i}</div>`).join('')}</div>`; });
         area.innerHTML = h + `</div></div>`;
       }
-      if (type === 'exam') { area.dir="rtl"; area.innerHTML = `<h4 class="font-bold text-cyan-300 mb-5 text-lg">⚡ مراجعة الامتحان:</h4><ul class="space-y-3">${resultData.exam_tips.map(t => `<li class="p-5 glass rounded-xl border-l-4 border-amber-500 flex gap-3"><span class="text-amber-400 font-bold">⚡</span> <span class="text-sm text-slate-200">${t}</span></li>`).join('')}</ul>`; }
+
+      if (type === 'exam') { 
+        area.dir="rtl"; 
+        area.innerHTML = `<h4 class="font-bold text-cyan-300 mb-5 text-lg">⚡ مراجعة الامتحان:</h4><ul class="space-y-3">${resultData.exam_tips.map(t => `<li class="p-5 glass rounded-xl border-l-4 border-amber-500 flex gap-3"><span class="text-amber-400 font-bold">⚡</span> <span class="text-sm text-slate-200">${t}</span></li>`).join('')}</ul>`; 
+      }
     }
 
     function showQuizPanel() { if (!resultData) { alert('حلّل ملفاتك الأول'); return; } hidePanels(); document.getElementById('quizPanel').classList.remove('hidden'); }
@@ -671,12 +785,13 @@
 
 ---
 
-### ✅ ده فيه كل حاجة:
+### 🆕 اللي بيحصل دلوقتي مع الشرح التفصيلي:
 
-| اللي طلبته | موجود؟ |
-|---|---|
-| البرومبت الجديد مدمج | ✅ `MASTER_PROMPT` |
-| المفتاح الجديد مدمج | ✅ `sk-or-v1-3941...` |
-| كل المميزات الـ20 | ✅ شرح + فيديو + تلخيص + خريطة + كويز + صوت بشري + تصميم عالمي |
+1. **الشرح بيتقسم لـ 5-8 أجزاء** (sections) — كل جزء عنوان + شرح موسّع (6+ أسطر).
+2. **📸 تحت كل جزء صورة توضيحية** حقيقية ليها علاقة بالمحتوى — بتتجاب تلقائياً من Unsplash مجاناً بناءً على كلمة البحث اللي الذكاء الاصطناعي بيختارها.
+3. **16000 توكن + 90 ثانية مهلة** — الشرح الطويل كامل بدون تقطيع.
 
-**انسخه واحفظه في `index.html` واشتغل على طول! 🚀**
+### ⚠️ ملاحظة واحدة:
+خدمة الصور من Unsplash (`source.unsplash.com`) أحياناً بتكون بطيئة أو متوقفة مؤقتاً — لو صورة ما ظهرتش، الكود بيخفيها تلقائياً من غير ما يأثر على الشرح نفسه.
+
+**جرب وقولي الشرح التفصيلي والصور عجبوك ولا لسه محتاج تعديل! 📚📸🔥**
