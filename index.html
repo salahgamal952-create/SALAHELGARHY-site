@@ -1,17 +1,17 @@
-تمام يا صلاح! ✅ ضفتلك الميزتين الجديدتين على نفس التصميم ونفس كل حاجة اتفقنا عليها:
-
-### 🆕 الجديد في النسخة دي:
-1. **🎬 قسم شرح الفيديو:**
-   * زر **"بحث تلقائي على يوتيوب"** بيدور على فيديوهات شرح لنفس موضوع ملفك (عربي + إنجليزي).
-   * مكانين تحط فيهم **لينكات يوتيوب بتاعتك** (فيديو عربي + فيديو English) وبتتعرض جوه الموقع بمشغل مدمج، وبتتحفظ في المتصفح لكل درس.
-2. **📝 التلخيص زي ما تحب بالظبط:**
-   * لوحة تحكم فيها: **عدد النقاط** (3 / 5 / 7 / 10 / 15 أو أي رقم تكتبه).
-   * **أسلوب التلخيص**: نقاط مرقمة ⏤ جدول منظم ⏤ سؤال وجواب ⏤ مراجعة ليلة الامتحان.
-   * الذكاء الاصطناعي بيعيد توليد التلخيص من ملفاتك بنفسها حسب اختيارك.
+فكرة عبقرية يا صلاح! 🔥 عايز الفيديو نفسه يتولد بالذكاء الاصطناعي: صورة + **صوت AI بيتكلم عربي وإنجليزي مع بعض** — وده ممكن نعمله **مجاناً وجوه موقعك نفسه** باستخدام تقنية موجودة في كل متصفح اسمها **Web Speech API**!
 
 ---
 
-### 💻 الكود النهائي الكامل (`index.html`):
+### 🎬 إزاي هيشتغل؟
+
+* الموقع بياخد الشرح اللي اتولد من ملفك
+* ويحوله لـ **عرض فيديو تفاعلي (سلايدات متحركة)**
+* مع **صوت ذكاء اصطناعي بيقرأ الشرح بصوت عالي** — عربي أو إنجليزي
+* وفيه زر خاص: **"فيديو ثنائي اللغة"** = بيقرأ كل نقطة **بالعربي وبعدين بالإنجليزي** ورا بعض في نفس العرض!
+
+---
+
+### 💻 الكود النهائي الكامل (`index.html`) — بميزة الفيديو الصوتي:
 
 ```html
 <!DOCTYPE html>
@@ -29,6 +29,10 @@
     .branch-line::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 2px; height: 12px; background-color: #38bdf8; }
     .spin { animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 15px rgba(244,63,94,.3);} 50% { box-shadow: 0 0 35px rgba(244,63,94,.6);} }
+    .slide-anim { animation: slideIn .5s ease; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(15px);} to { opacity:1; transform:translateY(0);} }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0b0f19; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
@@ -82,24 +86,21 @@
         <label for="fileInput" class="cursor-pointer flex flex-col items-center">
           <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-3 border border-cyan-500/20">📁</div>
           <h2 class="text-xl font-black text-white mb-2">ارفع كل ملفاتك دفعة واحدة</h2>
-          <p class="text-xs text-slate-400 max-w-lg mx-auto mb-5">صور محاضرات، كتب PDF، ملاحظات — وبعد التحليل اختار بالأزرار: فيديو شرح، شرح باللغتين، تلخيص على ذوقك، خريطة ذهنية، أو كويز بعدد أسئلة تحدده.</p>
+          <p class="text-xs text-slate-400 max-w-lg mx-auto mb-5">صور محاضرات، PDF، ملاحظات — والموقع هيشرحها من نفسه: فيديو بصوت AI باللغتين، شرح، تلخيص مخصص، خريطة ذهنية، كويز بعدد أسئلة من اختيارك.</p>
           <span class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs transition shadow-lg">اختر جميع الملفات 📤</span>
         </label>
-
         <div id="fileListArea" class="mt-6 pt-4 border-t border-slate-800 hidden flex-col gap-3">
           <div id="fileTags" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
           <button onclick="analyzeAllFiles()" class="mt-2 w-full sm:w-auto self-center px-8 py-3 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg">⚡ ابدأ التحليل الذكي</button>
         </div>
       </div>
 
-      <!-- مؤشر التحميل -->
       <div id="loader" class="hidden bg-slate-900 border border-cyan-500/30 rounded-3xl p-8 text-center shadow-xl">
         <div class="text-4xl spin mb-3 inline-block">⚙️</div>
         <h3 class="text-base font-bold text-white">الذكاء الاصطناعي يشتغل الآن...</h3>
         <p class="text-xs text-cyan-400 mt-1" id="loaderStatus">جاري المعالجة...</p>
       </div>
 
-      <!-- صندوق الأخطاء -->
       <div id="errorBox" class="hidden bg-rose-950/50 border border-rose-500/40 rounded-2xl p-5">
         <h4 class="font-bold text-rose-300 text-sm mb-1">❌ حدث خطأ:</h4>
         <p id="errorDetails" class="text-xs text-rose-200 leading-relaxed font-mono break-all" dir="ltr"></p>
@@ -115,38 +116,64 @@
 
         <!-- أزرار الأقسام -->
         <div class="grid grid-cols-3 md:grid-cols-7 gap-2">
-          <button onclick="showVideoPanel()" class="p-3 rounded-xl font-bold text-xs bg-gradient-to-r from-rose-600 to-red-500 text-white transition">🎬 فيديو الشرح</button>
+          <button onclick="showVideoPanel()" class="p-3 rounded-xl font-bold text-xs bg-gradient-to-r from-rose-600 to-red-500 text-white transition">🎬 فيديو AI</button>
           <button onclick="showSection('explain_ar')" class="p-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-blue-600 transition border border-slate-700">📖 شرح عربي</button>
           <button onclick="showSection('explain_en')" class="p-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-blue-600 transition border border-slate-700">📖 English</button>
           <button onclick="showSummaryPanel()" class="p-3 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-600 to-teal-500 text-white transition">📝 تلخيص مخصص</button>
-          <button onclick="showSection('mindmap')" class="p-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-blue-600 transition border border-slate-700">🧠 خريطة ذهنية</button>
-          <button onclick="showSection('exam')" class="p-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-blue-600 transition border border-slate-700">⚡ مراجعة امتحان</button>
+          <button onclick="showSection('mindmap')" class="p-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-blue-600 transition border border-slate-700">🧠 خريطة</button>
+          <button onclick="showSection('exam')" class="p-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-blue-600 transition border border-slate-700">⚡ مراجعة</button>
           <button onclick="showQuizPanel()" class="p-3 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 transition">🎯 كويز</button>
         </div>
 
-        <!-- لوحة الفيديو -->
+        <!-- 🎬 لوحة الفيديو الصوتي -->
         <div id="videoPanel" class="hidden bg-slate-950 border border-rose-500/30 rounded-2xl p-5 space-y-4">
-          <h4 class="font-bold text-rose-400 text-sm">🎬 شرح الفيديو للدرس:</h4>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="searchYoutube('ar')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">🔍 ابحث عن شرح عربي على يوتيوب</button>
-            <button onclick="searchYoutube('en')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition border border-slate-700">🔍 Search English videos</button>
+          <h4 class="font-bold text-rose-400 text-sm">🎬 فيديو الشرح الصوتي بالذكاء الاصطناعي:</h4>
+
+          <!-- أزرار تشغيل الفيديو -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <button onclick="playAiVideo('ar')" class="p-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black transition">🇸🇦 فيديو عربي</button>
+            <button onclick="playAiVideo('en')" class="p-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-black transition">🇬🇧 English Video</button>
+            <button onclick="playAiVideo('both')" class="p-3 rounded-xl bg-gradient-to-r from-rose-500 to-purple-500 text-white text-xs font-black transition pulse-glow">🌍 فيديو ثنائي اللغة (عربي + English معاً)</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="space-y-2">
-              <label class="text-xs font-bold text-slate-400">رابط فيديو عربي (من عندك):</label>
+
+          <!-- شاشة العرض -->
+          <div id="videoScreen" class="hidden relative w-full aspect-video bg-gradient-to-br from-slate-900 via-slate-950 to-black rounded-2xl overflow-hidden border border-rose-500/30">
+            <div class="absolute top-3 right-3 flex items-center gap-2 z-10">
+              <span id="videoLangBadge" class="bg-rose-600 text-white text-[10px] font-black px-3 py-1 rounded-full"></span>
+              <span class="bg-black/60 text-rose-400 text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse inline-block"></span> AI VOICE
+              </span>
+            </div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+              <div id="videoSlideNum" class="text-cyan-400 text-xs font-bold mb-3"></div>
+              <div id="videoSlideText" class="text-white text-lg md:text-2xl font-black leading-relaxed slide-anim"></div>
+            </div>
+            <!-- شريط تحكم الفيديو -->
+            <div class="absolute bottom-0 left-0 right-0 bg-black/70 backdrop-blur p-3 flex items-center gap-3">
+              <button onclick="toggleAiVideo()" id="videoPlayBtn" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-500 flex items-center justify-center text-white font-black transition">⏸</button>
+              <button onclick="stopAiVideo()" class="w-10 h-10 rounded-full bg-slate-700 hover:bg-slate-600 flex items-center justify-center text-white font-black transition">⏹</button>
+              <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="videoProgress" class="h-full bg-gradient-to-r from-rose-500 to-purple-500 rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <span id="videoTime" class="text-[10px] text-slate-400 font-mono">0:00</span>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-500">🔊 شغّل الصوت في جهازك — الفيديو الثنائي بيقرأ كل نقطة بالعربي وبعدين بالإنجليزي</p>
+
+          <!-- لينكات يوتيوب احتياطية -->
+          <details class="border-t border-slate-800 pt-3">
+            <summary class="text-xs font-bold text-slate-400 cursor-pointer">📺 أو استخدم فيديوهات يوتيوب جاهزة (اختياري)</summary>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
               <div class="flex gap-2">
-                <input type="text" id="ytAr" placeholder="https://youtube.com/watch?v=..." class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-rose-400" dir="ltr">
-                <button onclick="playVideo('ar')" class="px-3 py-2 bg-rose-600 hover:bg-rose-500 rounded-xl text-xs font-bold transition">تشغيل ▶</button>
+                <input type="text" id="ytAr" placeholder="رابط فيديو عربي..." class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-rose-400" dir="ltr">
+                <button onclick="playVideo('ar')" class="px-3 py-2 bg-rose-600 hover:bg-rose-500 rounded-xl text-xs font-bold transition">▶</button>
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="ytEn" placeholder="English video link..." class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-rose-400" dir="ltr">
+                <button onclick="playVideo('en')" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs font-bold transition">▶</button>
               </div>
             </div>
-            <div class="space-y-2">
-              <label class="text-xs font-bold text-slate-400">English video link:</label>
-              <div class="flex gap-2">
-                <input type="text" id="ytEn" placeholder="https://youtube.com/watch?v=..." class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-rose-400" dir="ltr">
-                <button onclick="playVideo('en')" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs font-bold transition">Play ▶</button>
-              </div>
-            </div>
-          </div>
+          </details>
         </div>
 
         <!-- لوحة التلخيص المخصص -->
@@ -155,19 +182,19 @@
           <div>
             <p class="text-xs font-bold text-slate-400 mb-2">عدد النقاط:</p>
             <div class="flex flex-wrap gap-2">
-              <button onclick="setSumCount(3)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="3">3 نقاط</button>
-              <button onclick="setSumCount(5)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="5">5 نقاط</button>
-              <button onclick="setSumCount(7)" class="sum-count-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold border border-emerald-500 transition" data-n="7">7 نقاط</button>
-              <button onclick="setSumCount(10)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="10">10 نقاط</button>
-              <button onclick="setSumCount(15)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="15">15 نقطة</button>
+              <button onclick="setSumCount(3)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="3">3</button>
+              <button onclick="setSumCount(5)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="5">5</button>
+              <button onclick="setSumCount(7)" class="sum-count-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold border border-emerald-500 transition" data-n="7">7</button>
+              <button onclick="setSumCount(10)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="10">10</button>
+              <button onclick="setSumCount(15)" class="sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-n="15">15</button>
               <input type="number" id="customSumCount" min="1" max="30" placeholder="عدد آخر" onchange="setSumCount(this.value)" class="w-24 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs text-center focus:outline-none focus:border-emerald-400">
             </div>
           </div>
           <div>
-            <p class="text-xs font-bold text-slate-400 mb-2">أسلوب التلخيص:</p>
+            <p class="text-xs font-bold text-slate-400 mb-2">الأسلوب:</p>
             <div class="flex flex-wrap gap-2">
               <button onclick="setSumStyle('points')" class="sum-style-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold border border-emerald-500 transition" data-s="points">📌 نقاط مرقمة</button>
-              <button onclick="setSumStyle('table')" class="sum-style-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-s="table">📊 جدول منظم</button>
+              <button onclick="setSumStyle('table')" class="sum-style-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-s="table">📊 جدول</button>
               <button onclick="setSumStyle('qa')" class="sum-style-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-s="qa">❓ سؤال وجواب</button>
               <button onclick="setSumStyle('exam')" class="sum-style-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition" data-s="exam">🌙 ليلة الامتحان</button>
             </div>
@@ -186,39 +213,33 @@
             <input type="number" id="customQuizCount" min="1" max="50" placeholder="عدد آخر" class="w-24 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs text-center focus:outline-none focus:border-amber-400">
             <button onclick="generateQuizCustom()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition">توليد ⚡</button>
           </div>
-          <p class="text-[10px] text-slate-500 mt-2">كل سؤال معاه 4 اختيارات + تفسير علمي تفصيلي لكل إجابة</p>
         </div>
 
         <div id="contentArea" class="bg-slate-950 p-6 rounded-2xl border border-slate-800 min-h-[300px]"></div>
       </div>
-
     </main>
 
     <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-slate-500 text-xs">
       <p class="font-bold text-slate-400">SALAH ELGARHY AI ENGINE</p>
-      <p class="text-[11px] text-slate-600">فيديو شرح • شرح ثنائي اللغة • تلخيص مخصص • خرائط ذهنية • كويز بعدد أسئلة من اختيارك</p>
+      <p class="text-[11px] text-slate-600">فيديو صوتي AI ثنائي اللغة • شرح • تلخيص مخصص • خرائط ذهنية • كويز تفصيلي</p>
     </footer>
   </div>
 
   <script>
-    // ============ الإعدادات ============
-    const API_KEY = "AQ.Ab8RN6Iui7zAq07KWSmtFKVSJiwMjqBWo7ZHM3x_hiSc2kBj7A";
+    const API_KEY = "AQ.Ab8RN6LG1-3pVIg-eEIamkDjYpOXl1HDDumebBoJ-rW2fHfuPA";
     const PASS = "salah882008";
     const MODELS = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"];
 
-    let files = [];
-    let storedFileParts = [];
-    let resultData = null;
-    let summaryCount = 7;
-    let summaryStyle = 'points';
+    let files = [], storedFileParts = [], resultData = null;
+    let summaryCount = 7, summaryStyle = 'points';
+    let videoTimer = null, videoPlaying = false, videoIndex = 0, videoSlides = [];
 
-    // ============ الاتصال بجوجل (المفتاح في الـ Header — الطريقة الصحيحة) ============
     async function callGemini(parts, useJson = true) {
       let lastError = "";
       for (const model of MODELS) {
         try {
-          const statusEl = document.getElementById('loaderStatus');
-          if (statusEl) statusEl.innerText = "جاري المعالجة عبر " + model + "...";
+          const el = document.getElementById('loaderStatus');
+          if (el) el.innerText = "جاري المعالجة عبر " + model + "...";
           const body = { contents: [{ parts: parts }] };
           if (useJson) body.generationConfig = { response_mime_type: "application/json", temperature: 0.4 };
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -231,10 +252,9 @@
           if (data.candidates && data.candidates[0] && data.candidates[0].content) return data;
         } catch (e) { lastError = `[${model}] ${e.message}`; }
       }
-      throw new Error(lastError || "فشلت كل محاولات الاتصال");
+      throw new Error(lastError || "فشلت كل المحاولات");
     }
 
-    // ============ الدخول ============
     function verifyAccess() {
       if (document.getElementById('adminPass').value === PASS) {
         document.getElementById('loginGate').style.display = 'none';
@@ -246,143 +266,174 @@
       }
     }
     function lockPlatform() {
+      stopAiVideo();
       document.getElementById('mainDashboard').classList.add('hidden');
       document.getElementById('mainDashboard').classList.remove('flex');
       document.getElementById('loginGate').style.display = 'flex';
       document.getElementById('adminPass').value = '';
     }
 
-    // ============ فحص المفتاح ============
     async function testApiKey() {
       const box = document.getElementById('keyStatusBox');
       const btn = document.getElementById('testKeyBtn');
       btn.innerText = "⏳ جاري الفحص..."; btn.disabled = true;
       box.classList.remove('hidden');
       box.className = "p-4 rounded-2xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300";
-      box.innerText = "🔄 جاري اختبار الاتصال بخوادم جوجل...";
+      box.innerText = "🔄 جاري اختبار الاتصال...";
       try {
-        await callGemini([{ text: "رد بكلمة واحدة فقط: تمام" }], false);
+        await callGemini([{ text: "رد بكلمة: تمام" }], false);
         box.className = "p-4 rounded-2xl border text-xs font-bold bg-emerald-950/50 border-emerald-500/40 text-emerald-300";
-        box.innerText = "✅ المفتاح شغال 100%! ارفع ملفاتك دلوقتي.";
+        box.innerText = "✅ المفتاح شغال! ارفع ملفاتك دلوقتي.";
       } catch (e) {
         box.className = "p-4 rounded-2xl border text-xs font-bold bg-rose-950/50 border-rose-500/40 text-rose-300";
-        box.innerHTML = "❌ فشل الاتصال.<br><span dir='ltr' class='font-mono text-[10px] break-all'>" + e.message + "</span><br>💡 لو 401: استنى دقيقة (المفاتيح الجديدة بتتفعل خلال دقيقة) وجرب تاني.";
+        box.innerHTML = "❌ فشل الاتصال.<br><span dir='ltr' class='font-mono text-[10px] break-all'>" + e.message + "</span><br>💡 لو 401: استنى دقيقة وجرب تاني.";
       }
       btn.innerText = "🧪 فحص المفتاح"; btn.disabled = false;
     }
 
-    // ============ الملفات ============
     function handleFilesSelected(e) { files = Array.from(e.target.files); renderFiles(); }
     function removeFile(i) { files.splice(i, 1); renderFiles(); }
     function renderFiles() {
       const area = document.getElementById('fileListArea');
       if (!files.length) { area.classList.add('hidden'); area.classList.remove('flex','flex-col'); return; }
-      document.getElementById('fileTags').innerHTML = files.map((f, i) => `
-        <div class="flex items-center justify-between bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 text-xs">
-          <span class="text-white truncate">📄 ${f.name}</span>
-          <button onclick="removeFile(${i})" class="text-rose-400 font-black ml-2 hover:text-rose-300">✕</button>
-        </div>`).join('');
+      document.getElementById('fileTags').innerHTML = files.map((f, i) => `<div class="flex items-center justify-between bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 text-xs"><span class="text-white truncate">📄 ${f.name}</span><button onclick="removeFile(${i})" class="text-rose-400 font-black ml-2">✕</button></div>`).join('');
       area.classList.remove('hidden'); area.classList.add('flex','flex-col');
     }
     function fileToBase64(file) {
-      return new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result.split(',')[1]);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
     }
-    function showLoader(msg) { document.getElementById('loader').classList.remove('hidden'); document.getElementById('loaderStatus').innerText = msg; }
+    function showLoader(m) { document.getElementById('loader').classList.remove('hidden'); document.getElementById('loaderStatus').innerText = m; }
     function hideLoader() { document.getElementById('loader').classList.add('hidden'); }
-    function showError(msg) { document.getElementById('errorDetails').innerText = msg; document.getElementById('errorBox').classList.remove('hidden'); }
+    function showError(m) { document.getElementById('errorDetails').innerText = m; document.getElementById('errorBox').classList.remove('hidden'); }
+    function hidePanels() { ['videoPanel','summaryPanel','quizPanel'].forEach(id => document.getElementById(id).classList.add('hidden')); }
 
     // ============ التحليل الأساسي ============
     async function analyzeAllFiles() {
       if (!files.length) { alert('اختر ملف واحد على الأقل'); return; }
+      stopAiVideo();
       showLoader("جاري تحويل ورفع الملفات...");
       document.getElementById('resultsArea').classList.add('hidden');
       document.getElementById('errorBox').classList.add('hidden');
-      document.getElementById('loader').scrollIntoView({ behavior: 'smooth' });
       try {
         storedFileParts = [];
         for (let f of files) {
           const b64 = await fileToBase64(f);
           storedFileParts.push({ inline_data: { mime_type: f.type || "application/pdf", data: b64 } });
         }
-        const parts = [...storedFileParts, { text: `أنت "المحرك الأكاديمي الذكي" لمنصة SALAH ELGARHY، خبير في (التمريض Nursing - الطب البشري Medicine - علوم الحاسب Computer Science). تم رفع ${files.length} ملف/ملفات. اقرأها كلها كحزمة دراسية واحدة. ممنوع اقتراح مستندات أو روابط خارجية.
-أخرج JSON فقط بدون أي نص خارجه:
-{
-  "title": "عنوان علمي موحد يجمع محتوى كل الملفات",
-  "title_en": "Short English title of the topic for YouTube search",
-  "explanation_ar": "شرح أكاديمي تفصيلي بالعربية: 1-المفهوم وأهميته 2-شرح خطوة بخطوة بمصطلحات مزدوجة عربي (English) 3-ربط الملفات 4-التطبيق العملي 5-الأخطاء الشائعة للطلاب",
-  "explanation_en": "Full professional academic English explanation: concept, step-by-step breakdown, cross-linking files, real-world application, common mistakes.",
-  "summary": ["النقطة 1 الأهم","نقطة 2","نقطة 3","نقطة 4","نقطة 5","نقطة 6","نقطة 7 خلاصة الربط"],
-  "mindmap": {"root":"المفهوم المركزي","branches":[{"title":"المحور الأول","items":["فرعي 1","فرعي 2","فرعي 3"]},{"title":"المحور الثاني","items":["فرعي 1","فرعي 2","فرعي 3"]},{"title":"المحور الثالث","items":["فرعي 1","فرعي 2","فرعي 3"]}]},
-  "exam_tips": ["سؤال امتحان متوقع 1 مع إجابته","سؤال 2 مع إجابته","سؤال 3 مع إجابته","أهم القيم الرقمية والمصطلحات الواجب حفظها حرفياً"]
-}` }];
+        const parts = [...storedFileParts, { text: `أنت "المحرك الأكاديمي الذكي" لمنصة SALAH ELGARHY. اقرأ الملفات المرفوعة كحزمة واحدة. ممنوع روابط خارجية. أخرج JSON فقط:
+{"title":"عنوان موحد","title_en":"English title","explanation_ar":"شرح عربي تفصيلي بمصطلحات مزدوجة عربي (English)","explanation_en":"Detailed English explanation","summary":["نقطة1","نقطة2","نقطة3","نقطة4","نقطة5","نقطة6","نقطة7"],"video_slides":[{"ar":"جملة شرح قصيرة بالعربي","en":"Short English explanation sentence"}],"mindmap":{"root":"الجذر","branches":[{"title":"محور1","items":["ف1","ف2","ف3"]},{"title":"محور2","items":["ف1","ف2","ف3"]},{"title":"محور3","items":["ف1","ف2","ف3"]}]},"exam_tips":["س1 مع إجابته","س2","س3","قيم للحفظ"]}
+مهم: video_slides لازم تكون 6-10 شرائح قصيرة، كل شريحة فيها جملة عربي وجملة إنجليزي بنفس المعنى عشان تتقرأ صوتياً في الفيديو.` }];
         const data = await callGemini(parts, true);
         resultData = JSON.parse(data.candidates[0].content.parts[0].text);
         document.getElementById('resTitle').innerText = resultData.title;
         document.getElementById('resultsArea').classList.remove('hidden');
         hidePanels();
-        // حمّل لينكات الفيديو المحفوظة للدرس ده لو موجودة
-        loadSavedVideoLinks();
         showSection('explain_ar');
         document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth' });
       } catch (e) { showError(e.message); } finally { hideLoader(); }
     }
 
-    function hidePanels() {
-      ['videoPanel','summaryPanel','quizPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    }
-
-    // ============ قسم الفيديو ============
+    // ============ 🎬 الفيديو الصوتي بالذكاء الاصطناعي ============
     function showVideoPanel() {
       if (!resultData) return;
       hidePanels();
       document.getElementById('videoPanel').classList.remove('hidden');
       document.getElementById('videoPanel').scrollIntoView({ behavior: 'smooth' });
     }
-    function searchYoutube(lang) {
-      const q = lang === 'ar' ? resultData.title + " شرح" : (resultData.title_en || resultData.title) + " lecture explained";
-      window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(q), "_blank");
+
+    function speakText(text, lang) {
+      return new Promise(resolve => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
+        u.rate = 0.95;
+        const voices = speechSynthesis.getVoices();
+        const v = voices.find(v => v.lang.startsWith(lang));
+        if (v) u.voice = v;
+        u.onend = resolve;
+        u.onerror = resolve;
+        speechSynthesis.speak(u);
+      });
     }
-    function ytEmbed(url) {
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      return m ? "https://www.youtube.com/embed/" + m[1] : null;
+
+    async function playAiVideo(mode) {
+      if (!resultData || !resultData.video_slides) { alert('الشرائح مش جاهزة'); return; }
+      stopAiVideo();
+      speechSynthesis.getVoices(); // تهيئة الأصوات
+      
+      const screen = document.getElementById('videoScreen');
+      screen.classList.remove('hidden');
+      screen.scrollIntoView({ behavior: 'smooth' });
+
+      // بناء قائمة الشرائح حسب اللغة
+      videoSlides = [];
+      resultData.video_slides.forEach(s => {
+        if (mode === 'ar') videoSlides.push({ text: s.ar, lang: 'ar' });
+        else if (mode === 'en') videoSlides.push({ text: s.en, lang: 'en' });
+        else { // both — عربي ثم إنجليزي لكل نقطة
+          videoSlides.push({ text: s.ar, lang: 'ar' });
+          videoSlides.push({ text: s.en, lang: 'en' });
+        }
+      });
+
+      const badge = document.getElementById('videoLangBadge');
+      badge.innerText = mode === 'ar' ? '🇸🇦 عربي' : mode === 'en' ? '🇬🇧 ENGLISH' : '🌍 عربي + ENGLISH';
+
+      videoPlaying = true;
+      videoIndex = 0;
+      document.getElementById('videoPlayBtn').innerText = '⏸';
+
+      const total = videoSlides.length;
+      let seconds = 0;
+      videoTimer = setInterval(() => { seconds++; document.getElementById('videoTime').innerText = Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'); }, 1000);
+
+      for (let i = 0; i < videoSlides.length; i++) {
+        if (!videoPlaying) break;
+        videoIndex = i;
+        const slide = videoSlides[i];
+        document.getElementById('videoSlideNum').innerText = `شريحة ${i+1} من ${total} ${slide.lang==='ar'?'• 🇸🇦':'• 🇬🇧'}`;
+        const txt = document.getElementById('videoSlideText');
+        txt.innerText = slide.text;
+        txt.dir = slide.lang === 'ar' ? 'rtl' : 'ltr';
+        txt.classList.remove('slide-anim'); void txt.offsetWidth; txt.classList.add('slide-anim');
+        document.getElementById('videoProgress').style.width = ((i+1)/total*100)+'%';
+        await speakText(slide.text, slide.lang);
+      }
+
+      if (videoPlaying) {
+        document.getElementById('videoSlideNum').innerText = '✅ انتهى الفيديو';
+        document.getElementById('videoPlayBtn').innerText = '▶';
+        clearInterval(videoTimer);
+        videoPlaying = false;
+      }
     }
-    function playVideo(lang) {
-      const url = document.getElementById(lang === 'ar' ? 'ytAr' : 'ytEn').value.trim();
-      const embed = ytEmbed(url);
-      if (!embed) { alert('الرابط مش صحيح — لازم يكون لينك يوتيوب'); return; }
-      // حفظ اللينك للدرس الحالي
-      if (resultData) localStorage.setItem('sg_video_' + lang + '_' + resultData.title, url);
-      const area = document.getElementById('contentArea');
-      area.dir = "rtl";
-      area.innerHTML = `<h4 class="font-bold text-rose-400 mb-3 text-base">🎬 فيديو الشرح (${lang === 'ar' ? 'عربي' : 'English'}):</h4>
-        <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800">
-          <iframe class="w-full h-full" src="${embed}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>`;
-      area.scrollIntoView({ behavior: 'smooth' });
+
+    function toggleAiVideo() {
+      if (videoPlaying) {
+        speechSynthesis.pause();
+        videoPlaying = false;
+        document.getElementById('videoPlayBtn').innerText = '▶';
+      } else {
+        speechSynthesis.resume();
+        videoPlaying = true;
+        document.getElementById('videoPlayBtn').innerText = '⏸';
+      }
     }
-    function loadSavedVideoLinks() {
-      if (!resultData) return;
-      document.getElementById('ytAr').value = localStorage.getItem('sg_video_ar_' + resultData.title) || '';
-      document.getElementById('ytEn').value = localStorage.getItem('sg_video_en_' + resultData.title) || '';
+
+    function stopAiVideo() {
+      videoPlaying = false;
+      speechSynthesis.cancel();
+      if (videoTimer) clearInterval(videoTimer);
+      document.getElementById('videoScreen').classList.add('hidden');
+      document.getElementById('videoProgress').style.width = '0%';
+      document.getElementById('videoTime').innerText = '0:00';
     }
 
     // ============ التلخيص المخصص ============
-    function showSummaryPanel() {
-      if (!resultData) return;
-      hidePanels();
-      document.getElementById('summaryPanel').classList.remove('hidden');
-      document.getElementById('summaryPanel').scrollIntoView({ behavior: 'smooth' });
-    }
+    function showSummaryPanel() { if (!resultData) return; hidePanels(); document.getElementById('summaryPanel').classList.remove('hidden'); }
     function setSumCount(n) {
       summaryCount = parseInt(n) || 7;
       document.querySelectorAll('.sum-count-btn').forEach(b => {
-        const active = parseInt(b.dataset.n) === summaryCount;
-        b.className = active
+        b.className = parseInt(b.dataset.n) === summaryCount
           ? "sum-count-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold border border-emerald-500 transition"
           : "sum-count-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition";
       });
@@ -390,36 +441,20 @@
     function setSumStyle(s) {
       summaryStyle = s;
       document.querySelectorAll('.sum-style-btn').forEach(b => {
-        const active = b.dataset.s === s;
-        b.className = active
+        b.className = b.dataset.s === s
           ? "sum-style-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold border border-emerald-500 transition"
           : "sum-style-btn px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700 transition";
       });
     }
     async function generateCustomSummary() {
-      if (!storedFileParts.length) { alert('حلّل ملفاتك الأول'); return; }
+      if (!storedFileParts.length) return;
       document.getElementById('summaryPanel').classList.add('hidden');
       showLoader(`جاري توليد تلخيص من ${summaryCount} نقطة...`);
-      document.getElementById('errorBox').classList.add('hidden');
-
-      const stylePrompts = {
-        points: `نقاط مرقمة واضحة ومباشرة، كل نقطة جملة أو جملتين.`,
-        table: `على شكل عناصر مكونة من (البند : التفصيل) لعرضها كجدول منظم.`,
-        qa: `على شكل سؤال وجواب — كل نقطة تبدأ بـ "س: سؤال؟ ج: إجابة مختصرة".`,
-        exam: `مراجعة ليلة الامتحان: أهم المعلومات المضغوطة جداً مع القيم الرقمية والمصطلحات المهمة بالبولد.`
-      };
-
+      const styles = { points: 'نقاط مرقمة واضحة.', table: 'كل نقطة بصيغة "البند | التفصيل".', qa: 'كل نقطة بصيغة "س: السؤال | ج: الإجابة".', exam: 'مراجعة ليلة الامتحان مضغوطة بالقيم المهمة.' };
       try {
-        const parts = [...storedFileParts, { text: `بناءً على الملفات المرفوعة نفسها، اعمل تلخيص مخصص:
-- العدد: ${summaryCount} نقطة بالظبط.
-- الأسلوب: ${stylePrompts[summaryStyle]}
-أخرج JSON فقط بدون أي نص خارجه:
-{"summary":["النقطة 1","النقطة 2", "..."]}
-لو الأسلوب جدول، خلي كل نقطة بصيغة "البند | التفصيل".
-لو الأسلوب سؤال وجواب، خلي كل نقطة بصيغة "س: ... | ج: ...".` }];
+        const parts = [...storedFileParts, { text: `من الملفات المرفوعة، تلخيص ${summaryCount} نقطة بالظبط. الأسلوب: ${styles[summaryStyle]} أخرج JSON فقط: {"summary":["ن1","ن2"]}` }];
         const data = await callGemini(parts, true);
-        const sumData = JSON.parse(data.candidates[0].content.parts[0].text);
-        renderCustomSummary(sumData.summary);
+        renderCustomSummary(JSON.parse(data.candidates[0].content.parts[0].text).summary);
       } catch (e) { showError(e.message); } finally { hideLoader(); }
     }
     function renderCustomSummary(list) {
@@ -427,18 +462,12 @@
       area.dir = "rtl";
       let h = `<h4 class="font-bold text-emerald-400 mb-4 text-base">📝 تلخيصك المخصص (${list.length} نقطة):</h4>`;
       if (summaryStyle === 'table') {
-        h += `<div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-900"><th class="p-3 border border-slate-800 text-cyan-400 text-right">البند</th><th class="p-3 border border-slate-800 text-cyan-400 text-right">التفصيل</th></tr></thead><tbody>`;
-        list.forEach(s => {
-          const parts = s.split('|');
-          h += `<tr><td class="p-3 border border-slate-800 font-bold text-white">${parts[0] || s}</td><td class="p-3 border border-slate-800 text-slate-300">${parts[1] || ''}</td></tr>`;
-        });
-        h += `</tbody></table></div>`;
+        h += `<table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-900"><th class="p-3 border border-slate-800 text-cyan-400 text-right">البند</th><th class="p-3 border border-slate-800 text-cyan-400 text-right">التفصيل</th></tr></thead><tbody>`;
+        list.forEach(s => { const p = s.split('|'); h += `<tr><td class="p-3 border border-slate-800 font-bold text-white">${p[0]||s}</td><td class="p-3 border border-slate-800 text-slate-300">${p[1]||''}</td></tr>`; });
+        h += `</tbody></table>`;
       } else if (summaryStyle === 'qa') {
         h += `<div class="space-y-3">`;
-        list.forEach(s => {
-          const parts = s.split('|');
-          h += `<div class="p-4 bg-slate-900 rounded-xl border border-slate-800"><div class="font-bold text-cyan-400 text-sm mb-1">${parts[0] || s}</div><div class="text-xs text-slate-300">${parts[1] || ''}</div></div>`;
-        });
+        list.forEach(s => { const p = s.split('|'); h += `<div class="p-4 bg-slate-900 rounded-xl border border-slate-800"><div class="font-bold text-cyan-400 text-sm mb-1">${p[0]||s}</div><div class="text-xs text-slate-300">${p[1]||''}</div></div>`; });
         h += `</div>`;
       } else {
         h += `<ul class="space-y-2 text-sm">${list.map((s, i) => `<li class="p-3 bg-slate-900 rounded-xl border border-slate-800"><span class="text-emerald-400 font-black ml-1">${i+1}.</span> ${s}</li>`).join('')}</ul>`;
@@ -451,61 +480,36 @@
     function showSection(type) {
       const area = document.getElementById('contentArea');
       if (!resultData) return;
-      hidePanels();
-      if (type === 'explain_ar') {
-        area.dir = "rtl";
-        area.innerHTML = `<h4 class="font-bold text-cyan-400 mb-3 text-base">📖 الشرح الأكاديمي التفصيلي (عربي):</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300">${resultData.explanation_ar}</div>`;
-      }
-      if (type === 'explain_en') {
-        area.dir = "ltr";
-        area.innerHTML = `<h4 class="font-bold text-cyan-400 mb-3 text-base" style="text-align:left">📖 Detailed English Explanation:</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300" style="text-align:left">${resultData.explanation_en}</div>`;
-      }
+      hidePanels(); stopAiVideo();
+      if (type === 'explain_ar') { area.dir="rtl"; area.innerHTML = `<h4 class="font-bold text-cyan-400 mb-3 text-base">📖 الشرح الأكاديمي التفصيلي (عربي):</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300">${resultData.explanation_ar}</div>`; }
+      if (type === 'explain_en') { area.dir="ltr"; area.innerHTML = `<h4 class="font-bold text-cyan-400 mb-3 text-base" style="text-align:left">📖 English Explanation:</h4><div class="text-sm leading-loose whitespace-pre-line text-slate-300" style="text-align:left">${resultData.explanation_en}</div>`; }
       if (type === 'mindmap') {
-        area.dir = "rtl";
-        let h = `<h4 class="font-bold text-cyan-400 mb-4 text-base">🧠 الخريطة الذهنية:</h4><div class="flex flex-col items-center"><div class="bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black px-6 py-3 rounded-2xl shadow-lg text-sm text-center">${resultData.mindmap.root}</div><div class="w-0.5 h-6 bg-cyan-400"></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">`;
-        resultData.mindmap.branches.forEach(b => {
-          h += `<div class="branch-line bg-slate-900 border border-slate-800 rounded-2xl p-4"><div class="font-bold text-cyan-400 text-sm mb-2 border-b border-slate-800 pb-2">📌 ${b.title}</div>${b.items.map(i => `<div class="text-xs text-slate-300 py-0.5">• ${i}</div>`).join('')}</div>`;
-        });
+        area.dir="rtl";
+        let h = `<h4 class="font-bold text-cyan-400 mb-4 text-base">🧠 الخريطة الذهنية:</h4><div class="flex flex-col items-center"><div class="bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black px-6 py-3 rounded-2xl text-sm text-center">${resultData.mindmap.root}</div><div class="w-0.5 h-6 bg-cyan-400"></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">`;
+        resultData.mindmap.branches.forEach(b => { h += `<div class="branch-line bg-slate-900 border border-slate-800 rounded-2xl p-4"><div class="font-bold text-cyan-400 text-sm mb-2 border-b border-slate-800 pb-2">📌 ${b.title}</div>${b.items.map(i => `<div class="text-xs text-slate-300 py-0.5">• ${i}</div>`).join('')}</div>`; });
         area.innerHTML = h + `</div></div>`;
       }
-      if (type === 'exam') {
-        area.dir = "rtl";
-        area.innerHTML = `<h4 class="font-bold text-cyan-400 mb-3 text-base">⚡ مراجعة الامتحان السريعة:</h4><ul class="space-y-2 text-sm">${resultData.exam_tips.map(t => `<li class="p-3 bg-slate-900 rounded-xl border border-slate-800">⚡ ${t}</li>`).join('')}</ul>`;
-      }
+      if (type === 'exam') { area.dir="rtl"; area.innerHTML = `<h4 class="font-bold text-cyan-400 mb-3 text-base">⚡ مراجعة الامتحان:</h4><ul class="space-y-2 text-sm">${resultData.exam_tips.map(t => `<li class="p-3 bg-slate-900 rounded-xl border border-slate-800">⚡ ${t}</li>`).join('')}</ul>`; }
     }
 
     // ============ الكويز ============
-    function showQuizPanel() {
-      if (!resultData) { alert('حلّل ملفاتك الأول'); return; }
-      hidePanels();
-      document.getElementById('quizPanel').classList.remove('hidden');
-      document.getElementById('quizPanel').scrollIntoView({ behavior: 'smooth' });
-    }
-    function generateQuizCustom() {
-      const n = parseInt(document.getElementById('customQuizCount').value);
-      if (!n || n < 1 || n > 50) { alert('اكتب عدد من 1 إلى 50'); return; }
-      generateQuiz(n);
-    }
+    function showQuizPanel() { if (!resultData) return; hidePanels(); document.getElementById('quizPanel').classList.remove('hidden'); }
+    function generateQuizCustom() { const n = parseInt(document.getElementById('customQuizCount').value); if (!n||n<1||n>50){alert('1-50');return;} generateQuiz(n); }
     async function generateQuiz(count) {
-      if (!storedFileParts.length) { alert('حلّل ملفاتك الأول'); return; }
+      if (!storedFileParts.length) return;
       hidePanels();
-      showLoader(`جاري توليد ${count} سؤال كويز تفاعلي...`);
-      document.getElementById('errorBox').classList.add('hidden');
+      showLoader(`جاري توليد ${count} سؤال...`);
       try {
-        const parts = [...storedFileParts, { text: `بناءً على الملفات المرفوعة نفسها، أنشئ ${count} سؤال اختيار من متعدد (MCQ) متنوعة المستوى: مباشرة + تحليلية + تطبيقية/سريرية.
-أخرج JSON فقط بدون أي نص خارجه:
-{"quiz":[{"q":"نص السؤال","options":["أ","ب","ج","د"],"correct":0,"explanation":"التفسير العلمي المفصل: لماذا الإجابة صحيحة + لماذا كل خيار خاطئ غلط علمياً واحد واحد + معلومة إضافية"}]}
-رقم correct يبدأ من 0.` }];
+        const parts = [...storedFileParts, { text: `من الملفات المرفوعة، أنشئ ${count} سؤال MCQ متنوعة. JSON فقط: {"quiz":[{"q":"سؤال","options":["أ","ب","ج","د"],"correct":0,"explanation":"تفسير مفصل لكل اختيار"}]} correct يبدأ من 0.` }];
         const data = await callGemini(parts, true);
-        const quizData = JSON.parse(data.candidates[0].content.parts[0].text);
-        renderQuiz(quizData.quiz);
+        renderQuiz(JSON.parse(data.candidates[0].content.parts[0].text).quiz);
       } catch (e) { showError(e.message); } finally { hideLoader(); }
     }
-    function renderQuiz(quizList) {
+    function renderQuiz(list) {
       const area = document.getElementById('contentArea');
       area.dir = "rtl";
-      let h = `<h4 class="font-bold text-amber-400 mb-4 text-base">🎯 كويز تفاعلي (${quizList.length} سؤال):</h4><div class="space-y-5">`;
-      quizList.forEach((q, qi) => {
+      let h = `<h4 class="font-bold text-amber-400 mb-4 text-base">🎯 كويز تفاعلي (${list.length} سؤال):</h4><div class="space-y-5">`;
+      list.forEach((q, qi) => {
         h += `<div class="border border-slate-800 p-4 rounded-xl bg-slate-900/50" id="qc-${qi}">
           <div class="font-bold text-sm mb-3 text-white"><span class="inline-block w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs text-center leading-6 ml-2 font-black">${qi+1}</span>${q.q}</div>
           <div class="space-y-2">${q.options.map((o, oi) => `<button onclick="answerQuiz(${qi},${oi},${q.correct})" id="qbtn-${qi}-${oi}" class="w-full text-right text-xs p-3 bg-slate-950 hover:bg-slate-800 rounded-lg border border-slate-800 transition font-semibold text-slate-300">${o}</button>`).join('')}</div>
@@ -522,14 +526,24 @@
       const st = document.getElementById(`qst-${qi}`);
       if (sel === correct) {
         document.getElementById(`qbtn-${qi}-${sel}`).classList.add('bg-emerald-950','border-emerald-500','text-emerald-300');
-        exp.className = "mt-3 p-4 rounded-xl border text-xs leading-relaxed bg-emerald-950/40 border-emerald-500/40 block";
+        exp.className = "mt-3 p-4 rounded-xl border text-xs bg-emerald-950/40 border-emerald-500/40 block";
         st.innerHTML = "✅ إجابة صحيحة! أحسنت";
       } else {
         document.getElementById(`qbtn-${qi}-${sel}`).classList.add('bg-rose-950','border-rose-500','text-rose-300');
         document.getElementById(`qbtn-${qi}-${correct}`).classList.add('bg-emerald-950','border-emerald-500','text-emerald-300');
-        exp.className = "mt-3 p-4 rounded-xl border text-xs leading-relaxed bg-amber-950/40 border-amber-500/40 block";
-        st.innerHTML = "❌ إجابة خاطئة — الصحيحة باللون الأخضر";
+        exp.className = "mt-3 p-4 rounded-xl border text-xs bg-amber-950/40 border-amber-500/40 block";
+        st.innerHTML = "❌ إجابة خاطئة — الصحيحة بالأخضر";
       }
+    }
+
+    // ============ يوتيوب اختياري ============
+    function ytEmbed(url) { const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m ? "https://www.youtube.com/embed/" + m[1] : null; }
+    function playVideo(lang) {
+      const url = document.getElementById(lang === 'ar' ? 'ytAr' : 'ytEn').value.trim();
+      const embed = ytEmbed(url);
+      if (!embed) { alert('لازم لينك يوتيوب'); return; }
+      const area = document.getElementById('contentArea');
+      area.innerHTML = `<div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800"><iframe class="w-full h-full" src="${embed}" frameborder="0" allowfullscreen></iframe></div>`;
     }
   </script>
 </body>
@@ -538,20 +552,19 @@
 
 ---
 
-### 🎮 دليل الاستخدام بعد رفع الكود:
-
-1. حدّث `index.html` على GitHub ← **Commit** ← استنى دقيقتين ← `Ctrl + F5`.
-2. ادخل بـ `salah882008` ← افحص المفتاح 🧪 ← ارفع ملفاتك ← ⚡ ابدأ التحليل.
-
-### الأزرار السبعة بعد التحليل:
+### 🎬 ميزة الفيديو الجديدة — 3 أوضاع:
 
 | الزر | اللي بيحصل |
 |---|---|
-| 🎬 **فيديو الشرح** | بحث يوتيوب تلقائي عن موضوع الدرس (عربي/إنجليزي) + تحط لينكاتك وتتشغل جوه الموقع وتتحفظ |
-| 📖 شرح عربي / 📖 English | الشرح التفصيلي باللغتين |
-| 📝 **تلخيص مخصص** | **تختار العدد (3 لـ 15 أو أي رقم) + الأسلوب (نقاط / جدول / سؤال وجواب / ليلة الامتحان)** |
-| 🧠 خريطة ذهنية | شجرة بصرية |
-| ⚡ مراجعة امتحان | أسئلة متوقعة + قيم الحفظ |
-| 🎯 كويز | عدد أسئلة من اختيارك + تفسيرات |
+| 🇸🇦 **فيديو عربي** | شرائح متحركة + صوت AI بيقرأ الشرح بالعربي |
+| 🇬🇧 **English Video** | شرائح + صوت AI بيقرأ بالإنجليزي |
+| 🌍 **فيديو ثنائي اللغة** ⭐ | **كل نقطة بتتقال بالعربي الأول وبعدين بالإنجليزي في نفس الفيديو!** |
 
-**جرب وقولي النتيجة! 🚀**
+### وكمان الفيديو فيه:
+* ⏸ زر إيقاف مؤقت واستكمال
+* ⏹ زر إيقاف نهائي
+* 📊 شريط تقدم الفيديو
+* ⏱ عداد وقت
+* 🎞 شرائح بأنيميشن حركي
+
+**حدّث الكود على GitHub وجرب الفيديو الثنائي — هيبقى أول موقع عربي بيعمل كده! 🚀🔥**
