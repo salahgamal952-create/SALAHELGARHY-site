@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Salah Elgarhy — منصة الشرح الذكي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #07090f;
@@ -16,78 +12,70 @@
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.16);
       --accent: #38bdf8;
-      --accent-2: #818cf8;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
       --success: #22c55e;
       --danger: #ef4444;
-      --radius: 18px;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Cairo', 'Inter', sans-serif;
-      background: radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.11), transparent 35%),
-                  radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.10), transparent 35%),
-                  var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #07090f;
+      color: #f8fafc;
       min-height: 100vh;
       line-height: 1.7;
-      overflow-x: hidden;
     }
 
-    /* Login Lock Screen */
-    #lockScreen {
+    /* Lock Screen */
+    .lock-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(212,175,55,0.14), #05070c 70%);
+      background: radial-gradient(circle at center, rgba(212,175,55,0.15), #06080e 75%);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 999;
       padding: 20px;
+      z-index: 100;
     }
+
+    .lock-screen.hidden { display: none; }
 
     .lock-card {
       width: 100%;
-      max-width: 430px;
-      background: rgba(14, 19, 32, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      max-width: 420px;
+      background: #0e1320;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 22px;
+      padding: 32px 24px;
       text-align: center;
-      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     }
 
-    .brand-badge {
+    .badge {
       display: inline-block;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.4);
       color: var(--gold);
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .lock-card h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #fff, var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 1.8rem;
+      color: var(--gold);
       margin-bottom: 8px;
     }
 
     .lock-card p {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
 
     .input {
@@ -95,306 +83,726 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 1rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
       outline: none;
-      transition: 0.2s border-color, 0.2s box-shadow;
     }
 
-    .input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
-    }
+    .input:focus { border-color: var(--gold); }
 
     .btn {
       border: none;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-family: inherit;
+      border-radius: 12px;
+      padding: 11px 16px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
-    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, #e5c158, #b88b1e); color: #090b10; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #e5c158, #b88b1e);
-      color: #090b10;
-    }
+    .err { color: #f87171; font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #fff;
-    }
+    /* App */
+    .app { display: none; padding: 18px; max-width: 1340px; margin: 0 auto; }
+    .app.visible { display: block; }
 
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .err-msg {
-      color: #f87171;
-      font-size: 0.88rem;
-      margin-top: 10px;
-      min-height: 22px;
-    }
-
-    /* Main App */
-    #app { display: none; padding-bottom: 70px; }
-
-    .container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    header.topbar {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      background: rgba(14, 19, 32, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px 22px;
-      backdrop-filter: blur(16px);
-      margin-bottom: 22px;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
       gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
     }
 
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--gold), #8a6412);
-      color: #090b10;
-      font-weight: 800;
-      font-size: 1.2rem;
+    .brand h2 { font-size: 1.25rem; color: var(--gold); }
+    .brand small { color: var(--muted); display: block; font-size: 0.8rem; }
+
+    .controls-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select.input, input.num { width: auto; padding: 8px 12px; font-size: 0.88rem; }
+    input.num { width: 78px; text-align: center; }
+
+    .settings-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .settings-box.open { display: block; }
+
+    .layout {
       display: grid;
-      place-items: center;
-    }
-
-    .brand-title h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .brand-title span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--gold);
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    select.input, input.num-input {
-      width: auto;
-      padding: 9px 13px;
-      font-size: 0.9rem;
-    }
-
-    input.num-input { width: 84px; text-align: center; }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 22px;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 1024px) {
-      .grid-main { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
     .panel {
-      background: rgba(14, 19, 32, 0.9);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
     }
 
     .panel-title {
-      font-size: 1.05rem;
       font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       color: var(--gold);
+      margin-bottom: 12px;
+      font-size: 1rem;
     }
 
-    .upload-zone {
-      border: 2px dashed rgba(212, 175, 55, 0.35);
-      border-radius: 16px;
-      padding: 18px;
+    .upload-box {
+      border: 2px dashed rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.02);
-      margin-bottom: 14px;
       cursor: pointer;
-      transition: 0.2s border-color, 0.2s background;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.02);
     }
 
-    .upload-zone:hover {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.06);
-    }
+    textarea.input { min-height: 150px; resize: vertical; margin-top: 8px; }
 
-    .file-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      margin-top: 8px;
-      color: var(--accent);
-    }
-
-    textarea.input {
-      min-height: 150px;
-      resize: vertical;
-      margin-top: 10px;
-    }
-
-    .controls-grid {
+    .counts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
       background: var(--surface-2);
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 12px;
     }
 
-    .control-box label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    .counts label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
 
-    .action-buttons {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .actions { display: grid; gap: 8px; margin-top: 14px; }
 
     .action-btn {
       justify-content: flex-start;
-      padding: 13px 16px;
       text-align: right;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+      padding: 12px 14px;
     }
 
-    .action-btn:hover {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
-    }
+    .action-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
 
-    .action-btn.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .status-bar {
+    .status {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .output-box {
+    .output {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      min-height: 420px;
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 360px;
       white-space: pre-wrap;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
-    /* Video / Visual Slideshow Player */
-    .video-stage {
-      background: #06080d;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 20px;
+    .extra-area { margin-top: 14px; }
+
+    .video-box {
+      background: #06080e;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
       overflow: hidden;
-      margin-top: 14px;
     }
 
-    .slide-canvas {
-      min-height: 290px;
-      padding: 28px;
+    .slide {
+      min-height: 240px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      background: radial-gradient(circle at top right, rgba(56,189,248,0.16), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(212,175,55,0.16), transparent 45%),
-                  #090d16;
-      transition: all 0.3s ease;
     }
 
     .slide-tag {
-      font-size: 0.8rem;
-      color: var(--gold);
       background: var(--gold-soft);
-      padding: 4px 12px;
+      color: var(--gold);
+      padding: 3px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 0.8rem;
       font-weight: 700;
-    }
-
-    .slide-title {
-      font-size: 1.45rem;
-      font-weight: 800;
       margin-bottom: 10px;
     }
 
-    .slide-caption {
-      max-width: 680px;
-      color: #e2e8f0;
-      font-size: 1rem;
-    }
+    .slide-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .slide-text { color: #e2e8f0; max-width: 650px; }
 
-    .video-controls {
+    .video-bar {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
       align-items: center;
-      gap: 10px;
-      padding: 14px 1
+    }
+
+    .mm-center {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .mm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .mm-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .mm-card h4 { color: var(--accent); margin-bottom: 6px; }
+    .mm-card ul { padding-right: 18px; font-size: 0.9rem; color: #cbd5e1; }
+
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .q-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .q-opt.ok { border-color: var(--success); background: rgba(34,197,94,0.18); }
+    .q-opt.no { border-color: var(--danger); background: rgba(239,68,68,0.18); }
+  </style>
+</head>
+<body>
+
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="badge">SALAH ELGARHY PLATFORM</div>
+      <h1>Salah Elgarhy</h1>
+      <p>أدخل كلمة السر لفتح الموقع</p>
+      <input id="passField" type="password" class="input" placeholder="كلمة السر..." />
+      <button id="unlockBtn" type="button" class="btn btn-gold" style="width:100%; margin-top:12px;">دخول</button>
+      <div id="passErr" class="err"></div>
+    </div>
+  </div>
+
+  <div id="mainApp" class="app">
+    <div class="topbar">
+      <div class="brand">
+        <h2>Salah Elgarhy</h2>
+        <small>شرح صفحة بصفحة وسطر بسطر • فيديو توضيحي • تلخيص • خرائط ذهنية • كويزات</small>
+      </div>
+      <div class="controls-top">
+        <select id="modelSelect" class="input">
+          <option value="google/gemini-2.5-flash">Gemini 2.5 Flash</option>
+          <option value="openai/gpt-4o-mini">ChatGPT (GPT-4o Mini)</option>
+          <option value="openai/gpt-4.1-mini">ChatGPT (GPT-4.1 Mini)</option>
+          <option value="google/gemini-2.5-pro">Gemini 2.5 Pro</option>
+        </select>
+        <button id="toggleKeyBtn" type="button" class="btn btn-ghost">⚙️ المفتاح</button>
+        <button id="lockBtn" type="button" class="btn btn-ghost">🔒 قفل</button>
+      </div>
+    </div>
+
+    <div id="keyBox" class="settings-box">
+      <label style="display:block; font-size:0.85rem; color:var(--gold); margin-bottom:6px;">مفتاح OpenRouter API</label>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input id="keyInput" type="text" class="input" style="flex:1; min-width:240px;" value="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" />
+        <button id="saveKeyBtn" type="button" class="btn btn-gold">حفظ المفتاح</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="panel-title">إدخال الملف أو النص</div>
+
+        <div id="dropArea" class="upload-box">
+          <div>📁 رفع ملف (TXT, MD, JSON, CSV, صورة, صوت)</div>
+          <small style="color:var(--muted);">اضغط هنا لاختيار ملف</small>
+          <div id="fileNameTag" style="color:var(--accent); font-size:0.82rem; margin-top:6px;"></div>
+        </div>
+        <input id="filePicker" type="file" hidden accept=".txt,.md,.csv,.json,.mp3,.wav,.m4a,.ogg,.jpg,.jpeg,.png,.webp" />
+
+        <label style="font-size:0.84rem; color:var(--muted);">النص / المحتوى:</label>
+        <textarea id="contentInput" class="input" placeholder="اكتب أو الصق النص هنا..."></textarea>
+
+        <div class="counts">
+          <div>
+            <label>نقاط التلخيص</label>
+            <input id="sumNum" type="number" class="input num" min="1" max="50" value="6" />
+          </div>
+          <div>
+            <label>فروع الخريطة</label>
+            <input id="mapNum" type="number" class="input num" min="1" max="20" value="5" />
+          </div>
+          <div>
+            <label>أسئلة الكويز</label>
+            <input id="quizNum" type="number" class="input num" min="1" max="50" value="8" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnExplain" type="button" class="btn action-btn">📖 شرح تفصيلي صفحة بصفحة وسطر بسطر</button>
+          <button id="btnVideo" type="button" class="btn action-btn">🎬 فيديو بالصور التوضيحية (عامية مصرية / إنجليزي)</button>
+          <button id="btnSummary" type="button" class="btn action-btn">📝 تلخيص شامل (بالعدد المحدد)</button>
+          <button id="btnMindMap" type="button" class="btn action-btn">🧠 خريطة ذهنية (بعدد الفروع المحدد)</button>
+          <button id="btnQuiz" type="button" class="btn action-btn">❓ كويز تفاعلي (بعدد الأسئلة المحدد)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="status">
+          <span id="statusLabel">جاهز — اكتب نصاً أو ارفع ملفاً ثم اختر الزر</span>
+          <button id="copyBtn" type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.8rem;">نسخ</button>
+        </div>
+        <div id="resultBox" class="output">مرحباً بك في منصة Salah Elgarhy. أدخل كلمة السر salah882008 لبدء العمل.</div>
+        <div id="extraBox" class="extra-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PASS = "salah882008";
+      const lockScreen = document.getElementById("lockScreen");
+      const mainApp = document.getElementById("mainApp");
+      const passField = document.getElementById("passField");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const passErr = document.getElementById("passErr");
+
+      let imgData = null;
+      let audData = null;
+      let audMime = "audio/mp3";
+      let slides = [];
+      let slideIndex = 0;
+      let playing = false;
+
+      function openWorkspace() {
+        lockScreen.classList.add("hidden");
+        mainApp.classList.add("visible");
+      }
+
+      function checkPassword() {
+        const val = (passField.value || "").trim();
+        if (val === PASS) {
+          try { sessionStorage.setItem("se_ok", "1"); } catch (e) {}
+          passErr.textContent = "";
+          openWorkspace();
+        } else {
+          passErr.textContent = "كلمة السر غلط — اكتب salah882008";
+        }
+      }
+
+      unlockBtn.addEventListener("click", checkPassword);
+      passField.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") checkPassword();
+      });
+
+      try {
+        if (sessionStorage.getItem("se_ok") === "1") {
+          openWorkspace();
+        }
+      } catch (e) {}
+
+      document.getElementById("lockBtn").addEventListener("click", function () {
+        stopVoice();
+        try { sessionStorage.removeItem("se_ok"); } catch (e) {}
+        mainApp.classList.remove("visible");
+        lockScreen.classList.remove("hidden");
+        passField.value = "";
+      });
+
+      document.getElementById("toggleKeyBtn").addEventListener("click", function () {
+        document.getElementById("keyBox").classList.toggle("open");
+      });
+
+      const keyInput = document.getElementById("keyInput");
+      try {
+        const saved = localStorage.getItem("se_api_key");
+        if (saved) keyInput.value = saved;
+      } catch (e) {}
+
+      document.getElementById("saveKeyBtn").addEventListener("click", function () {
+        try { localStorage.setItem("se_api_key", keyInput.value.trim()); } catch (e) {}
+        setStatus("تم حفظ المفتاح");
+        document.getElementById("keyBox").classList.remove("open");
+      });
+
+      function setStatus(msg) {
+        document.getElementById("statusLabel").textContent = msg;
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        const text = document.getElementById("resultBox").innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        setStatus("تم نسخ النتيجة");
+      });
+
+      const dropArea = document.getElementById("dropArea");
+      const filePicker = document.getElementById("filePicker");
+      dropArea.addEventListener("click", function () { filePicker.click(); });
+
+      filePicker.addEventListener("change", async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        imgData = null;
+        audData = null;
+        document.getElementById("fileNameTag").textContent = "الملف: " + file.name;
+        setStatus("جاري قراءة الملف...");
+
+        try {
+          if (file.type.startsWith("image/")) {
+            imgData = await readAsDataUrl(file);
+            const txt = await callAI(
+              "صف كل ما يظهر في الصورة بدقة متناهية بدون حذف أي تفصيلة.",
+              "فرّغ واشرح كل تفاصيل هذه الصورة.",
+              imgData,
+              null
+            );
+            document.getElementById("contentInput").value = txt;
+            setStatus("تم تحليل الصورة بنجاح");
+          } else if (file.type.startsWith("audio/")) {
+            audData = await readAsDataUrl(file);
+            audMime = file.type || "audio/mp3";
+            const txt = await callAI(
+              "فرّغ الملف الصوتي بدقة كاملة واكتب محتواه واضحاً.",
+              "فرّغ هذا الملف الصوتي بالكامل.",
+              null,
+              audData
+            );
+            document.getElementById("contentInput").value = txt;
+            setStatus("تم تفريغ الصوت بنجاح");
+          } else {
+            const txt = await file.text();
+            document.getElementById("contentInput").value = txt;
+            setStatus("تم تحميل محتوى الملف");
+          }
+        } catch (err) {
+          setStatus("خطأ في قراءة الملف: " + err.message);
+        }
+      });
+
+      function readAsDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          const r = new FileReader();
+          r.onload = function () { resolve(r.result); };
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+
+      async function callAI(systemMsg, userMsg, imageUrl, audioUrl) {
+        const apiKey = (keyInput.value || "").trim();
+        if (!apiKey) throw new Error("أدخل مفتاح OpenRouter أولاً");
+        const model = document.getElementById("modelSelect").value;
+
+        const parts = [{ type: "text", text: userMsg }];
+        if (imageUrl) {
+          parts.push({ type: "image_url", image_url: { url: imageUrl } });
+        }
+        if (audioUrl) {
+          const b64 = audioUrl.split(",")[1];
+          const fmt = audMime.indexOf("wav") !== -1 ? "wav" : "mp3";
+          parts.push({ type: "input_audio", input_audio: { data: b64, format: fmt } });
+        }
+
+        const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + apiKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: [
+              { role: "system", content: systemMsg },
+              { role: "user", content: parts }
+            ]
+          })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error((data && data.error && data.error.message) || "خطأ من السيرفر");
+        }
+        return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+      }
+
+      function setActiveButton(btnId) {
+        document.querySelectorAll(".action-btn").forEach(function (b) { b.classList.remove("active"); });
+        const target = document.getElementById(btnId);
+        if (target) target.classList.add("active");
+      }
+
+      async function runAction(mode, btnId) {
+        stopVoice();
+        const text = (document.getElementById("contentInput").value || "").trim();
+        if (!text) {
+          alert("اكتب نصاً أو ارفع ملفاً أولاً");
+          return;
+        }
+
+        setActiveButton(btnId);
+        const resultBox = document.getElementById("resultBox");
+        const extraBox = document.getElementById("extraBox");
+        extraBox.innerHTML = "";
+        resultBox.textContent = "جاري المعالجة...";
+        setStatus("جاري التنفيذ...");
+
+        try {
+          if (mode === "explain") {
+            const out = await callAI(
+              "أنت شارح دقيق جداً. اشرح المحتوى صفحة بصفحة وسطر بسطر دون إغفال أي فتفوتة أو تفصيلة صغيرة.",
+              "اشرح هذا المحتوى تفصيلياً صفحة بصفحة وسطر بسطر دون ترك أي فتفوتة:\n\n" + text,
+              null,
+              null
+            );
+            resultBox.textContent = out;
+            setStatus("تم الشرح التفصيلي");
+          } else if (mode === "summary") {
+            const n = parseInt(document.getElementById("sumNum").value, 10) || 6;
+            const out = await callAI(
+              "لخّص المحتوى بالكامل في العدد المحدد من النقاط/الأقسام دون إغفال أي فكرة أساسية.",
+              "لخّص المحتوى التالي في (" + n + ") نقاط/أقسام واضحة:\n\n" + text,
+              null,
+              null
+            );
+            resultBox.textContent = out;
+            setStatus("تم التلخيص في " + n + " نقاط");
+          } else if (mode === "mindmap") {
+            const n = parseInt(document.getElementById("mapNum").value, 10) || 5;
+            const raw = await callAI(
+              'أعد JSON فقط بدون ```json بالشكل: {"center":"العنوان","branches":[{"title":"فرع","points":["نقطة"]}]}',
+              "اعمل خريطة ذهنية من (" + n + ") فروع رئيسية بالضبط:\n\n" + text,
+              null,
+              null
+            );
+            const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+            resultBox.textContent = "الخريطة الذهنية: " + (parsed.center || "");
+            drawMindMap(parsed);
+            setStatus("تم إنشاء خريطة ذهنية بـ " + n + " فروع");
+          } else if (mode === "quiz") {
+            const n = parseInt(document.getElementById("quizNum").value, 10) || 8;
+            const raw = await callAI(
+              'أعد JSON فقط بدون ```json بالشكل: {"questions":[{"q":"السؤال","options":["أ","ب","ج","د"],"answerIndex":0,"explain":"الشرح"}]}',
+              "اعمل كويز من (" + n + ") أسئلة اختيار من متعدد:\n\n" + text,
+              null,
+              null
+            );
+            const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+            resultBox.textContent = "كويز تفاعلي (" + (parsed.questions ? parsed.questions.length : 0) + " أسئلة):";
+            drawQuiz(parsed.questions || []);
+            setStatus("تم تجهيز الكويز");
+          } else if (mode === "video") {
+            const raw = await callAI(
+              'أعد JSON فقط بدون ```json بالشكل: {"slides":[{"tag":"شريحة 1","title":"عنوان","ar":"شرح بالعامية المصرية الطبيعية","en":"Natural English explanation"}]}',
+              "قسّم المحتوى إلى شرائح فيديو تعليمي بالعامية المصرية والإنجليزية:\n\n" + text,
+              null,
+              null
+            );
+            const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+            slides = parsed.slides || [];
+            slideIndex = 0;
+            resultBox.textContent = "مشغل الفيديو التوضيحي جاهز بالأسفل:";
+            drawVideo();
+            setStatus("تم تجهيز " + slides.length + " شرائح");
+          }
+        } catch (err) {
+          resultBox.textContent = "حدث خطأ: " + err.message;
+          setStatus("فشل التنفيذ");
+        }
+      }
+
+      document.getElementById("btnExplain").addEventListener("click", function () { runAction("explain", "btnExplain"); });
+      document.getElementById("btnSummary").addEventListener("click", function () { runAction("summary", "btnSummary"); });
+      document.getElementById("btnMindMap").addEventListener("click", function () { runAction("mindmap", "btnMindMap"); });
+      document.getElementById("btnQuiz").addEventListener("click", function () { runAction("quiz", "btnQuiz"); });
+      document.getElementById("btnVideo").addEventListener("click", function () { runAction("video", "btnVideo"); });
+
+      function drawMindMap(data) {
+        const extraBox = document.getElementById("extraBox");
+        let h = '<div class="mm-center">' + esc(data.center || "الموضوع الرئيسي") + '</div><div class="mm-grid">';
+        (data.branches || []).forEach(function (b, i) {
+          const lis = (b.points || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+          h += '<div class="mm-card"><h4>' + (i + 1) + ". " + esc(b.title || "فرع") + "</h4><ul>" + lis + "</ul></div>";
+        });
+        h += "</div>";
+        extraBox.innerHTML = h;
+      }
+
+      function drawQuiz(qs) {
+        const extraBox = document.getElementById("extraBox");
+        let h = "";
+        qs.forEach(function (item, idx) {
+          h += '<div class="q-card"><div><b>س' + (idx + 1) + ":</b> " + esc(item.q || "") + "</div>";
+          (item.options || []).forEach(function (opt, oIdx) {
+            const isOk = oIdx === item.answerIndex;
+            h += '<button type="button" class="q-opt" data-ok="' + (isOk ? "1" : "0") + '" data-exp="exp_' + idx + '">' + esc(opt) + "</button>";
+          });
+          h += '<div id="exp_' + idx + '" style="display:none; color:var(--gold); margin-top:8px; font-size:0.88rem;">' + esc(item.explain || "") + "</div></div>";
+        });
+        extraBox.innerHTML = h;
+
+        extraBox.querySelectorAll(".q-opt").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const card = btn.parentElement;
+            card.querySelectorAll(".q-opt").forEach(function (b) { b.disabled = true; });
+            btn.classList.add(btn.getAttribute("data-ok") === "1" ? "ok" : "no");
+            const expEl = document.getElementById(btn.getAttribute("data-exp"));
+            if (expEl) expEl.style.display = "block";
+          });
+        });
+      }
+
+      function drawVideo() {
+        const extraBox = document.getElementById("extraBox");
+        extraBox.innerHTML =
+          '<div class="video-box">' +
+            '<div id="slideView" class="slide"></div>' +
+            '<div class="video-bar">' +
+              '<button id="playSlideBtn" type="button" class="btn btn-gold">▶️ تشغيل / إيقاف الصوت</button>' +
+              '<button id="prevSlideBtn" type="button" class="btn btn-ghost">السابق</button>' +
+              '<button id="nextSlideBtn" type="button" class="btn btn-ghost">التالي</button>' +
+              '<select id="langSlide" class="input"><option value="ar">العربية العامية</option><option value="en">English</option></select>' +
+              '<button id="stopSlideBtn" type="button" class="btn btn-ghost">إيقاف</button>' +
+            '</div>' +
+          "</div>";
+
+        document.getElementById("playSlideBtn").addEventListener("click", function () {
+          playing = !playing;
+          if (playing) {
+            renderSlide();
+            speakSlide();
+          } else {
+            stopVoice();
+          }
+        });
+
+        document.getElementById("prevSlideBtn").addEventListener("click", function () {
+          if (slideIndex > 0) {
+            slideIndex--;
+            renderSlide();
+            if (playing) speakSlide();
+          }
+        });
+
+        document.getElementById("nextSlideBtn").addEventListener("click", function () {
+          if (slideIndex < slides.length - 1) {
+            slideIndex++;
+            renderSlide();
+            if (playing) speakSlide();
+          }
+        });
+
+        document.getElementById("langSlide").addEventListener("change", function () {
+          renderSlide();
+          if (playing) speakSlide();
+        });
+
+        document.getElementById("stopSlideBtn").addEventListener("click", function () {
+          playing = false;
+          stopVoice();
+        });
+
+        renderSlide();
+      }
+
+      function renderSlide() {
+        if (!slides.length) return;
+        const s = slides[slideIndex];
+        const lang = (document.getElementById("langSlide") && document.getElementById("langSlide").value) || "ar";
+        const bodyTxt = lang === "ar" ? (s.ar || s.en || "") : (s.en || s.ar || "");
+        document.getElementById("slideView").innerHTML =
+          '<span class="slide-tag">' + esc(s.tag || ("شريحة " + (slideIndex + 1))) + " (" + (slideIndex + 1) + "/" + slides.length + ")</span>" +
+          '<div class="slide-title">' + esc(s.title || "") + "</div>" +
+          '<div class="slide-text">' + esc(bodyTxt) + "</div>";
+      }
+
+      function speakSlide() {
+        stopVoice();
+        if (!slides.length || !("speechSynthesis" in window)) return;
+        const s = slides[slideIndex];
+        const lang = (document.getElementById("langSlide") && document.getElementById("langSlide").value) || "ar";
+        const bodyTxt = lang === "ar" ? (s.ar || s.en || "") : (s.en || s.ar || "");
+        const u = new SpeechSynthesisUtterance(bodyTxt);
+        u.lang = lang === "ar" ? "ar-EG" : "en-US";
+        u.onend = function () {
+          if (playing && slideIndex < slides.length - 1) {
+            slideIndex++;
+            renderSlide();
+            speakSlide();
+          } else {
+            playing = false;
+          }
+        };
+        window.speechSynthesis.speak(u);
+      }
+
+      function stopVoice() {
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+    })();
+  </script>
+</body>
+</html>
