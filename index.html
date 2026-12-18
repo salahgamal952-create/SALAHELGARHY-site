@@ -22,18 +22,15 @@ button{border:0;padding:12px 14px;border-radius:14px;font-weight:800;cursor:poin
 .page{background:#0f0a2e;border:1px solid #332a6b;border-radius:14px;padding:12px;margin:8px 0;display:flex;gap:10px}
 .page img{width:90px;height:70px;object-fit:cover;border-radius:10px}
 .mind{background:#fff;color:#111;padding:14px;border-radius:14px;white-space:pre-wrap}
-#login{position:fixed;inset:0;background:#6d28d9;display:flex;align-items:center;justify-content:center;z-index:99}
-.login-box{background:#0f0a2e;padding:28px;border-radius:24px;width:92%;max-width:380px;text-align:center}
 </style>
 </head>
 <body>
-<div id="login"><div class="login-box"><h1>🧠 salah elgarhy</h1><p>اكتب كلمة السر</p><input type="password" id="passInput" placeholder="كلمة السر"><button class="b1" id="loginBtn" style="width:100%">دخول 🚀</button><p id="passErr" style="color:#ff6b6b"></p><p style="font-size:12px;opacity:.7">الباسورد: salah882008</p></div></div>
 <div class="app"><div class="main">
-<div class="hero"><div><b>salah elgarhy - عبقرينو PRO</b><br>اشرح أي ملف • صفحة صفحة • سطر سطر • بالصور</div><button onclick="document.getElementById('fileInput').click()">ارفع ملفك ⬆️</button></div>
+<div class="hero"><div><b>salah elgarhy - عبقرينو PRO ✅ شغال</b><br>اشرح أي ملف • صفحة صفحة • سطر سطر • بالصور</div><button onclick="document.getElementById('fileInput').click()">ارفع ملفك ⬆️</button></div>
 <div class="card">
 <h3>📤 ارفع ملفك</h3>
 <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,.mp3,.wav,.m4a" style="display:none">
-<p id="fileName" style="color:#00ff88">مفيش ملف مرفوع لسه</p>
+<p id="fileName" style="color:#00ff88">مفيش ملف مرفوع لسه - دوس ارفع ملفك فوق</p>
 <input type="password" id="apiKeyInput" placeholder="حط مفتاح OpenRouter هنا">
 <select id="langSelect"><option value="ar">عامية مصرية 🇪🇬</option><option value="en">English 🇺🇸</option><option value="both">عربي + English</option></select>
 <p id="status">مستني ملف...</p>
@@ -43,32 +40,19 @@ button{border:0;padding:12px 14px;border-radius:14px;font-weight:800;cursor:poin
 <div class="card"><h3>📚 الشرح التفصيلي</h3><div id="output">لسه مفيش شرح، ارفع ملف الأول.</div></div>
 </div></div>
 <script>
-// === تصليح الدخول ===
-const PASSWORD="salah882008";
-function tryLogin(){
-  const val=document.getElementById('passInput').value.trim();
-  if(val===PASSWORD){
-    document.getElementById('login').style.display='none';
-  } else {
-    document.getElementById('passErr').innerText='كلمة السر غلط ❌ - اتأكد انها salah882008 وان الكيبورد انجليزي';
-  }
-}
-document.getElementById('loginBtn').addEventListener('click', tryLogin);
-document.getElementById('passInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryLogin(); });
-
 let fullText="", imageBase64="", slides=[], current=0, isReading=false;
 const IMGS=["https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80","https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900&q=80","https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80","https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80"];
 document.getElementById('fileInput').addEventListener('change', async e=>{ if(e.target.files[0]){ document.getElementById('fileName').innerText='📄 الملف: '+e.target.files[0].name; await readFile(); }});
 async function readFile(){
  const f=document.getElementById('fileInput').files[0]; if(!f) return false; if(isReading) return true; isReading=true;
- document.getElementById('status').innerText='⏳ بقرأ الملف... استنى 3 ثواني'; fullText=""; imageBase64="";
+ document.getElementById('status').innerText='⏳ بقرأ الملف...'; fullText=""; imageBase64="";
  try{
   if(f.type.startsWith('image/')){ imageBase64=await new Promise(res=>{const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f);}); fullText="هذه صورة تعليمية. اشرح كل عنصر فيها بالتفصيل."; document.getElementById('videoImg').src=imageBase64; }
   else if(f.name.endsWith('.pdf')){ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; const buf=await f.arrayBuffer(); const pdf=await pdfjsLib.getDocument({data:[STRIPPED] let all=""; for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i); const tc=await page.getTextContent(); all+="\n--- صفحة "+i+" ---\n"+tc.items.map(it=>it.str).join(' ');} fullText=all; }
   else if(f.name.endsWith('.docx')){ const buf=await f.arrayBuffer(); const out=await mammoth.extractRawText({arrayBuffer:buf}); fullText=out.value; }
-  else if(f.type.startsWith('audio/')){ fullText="ملف صوتي تعليمي. اشرح الموضوع المتوقع منه بالتفصيل."; }
+  else if(f.type.startsWith('audio/')){ fullText="ملف صوتي تعليمي."; }
   else { fullText=await f.text(); }
-  if(!fullText||fullText.trim().length<5){ document.getElementById('status').innerText='❌ الملف فاضي أو سكانر. جرب PDF نصي.'; isReading=false; return false; }
+  if(!fullText||fullText.trim().length<5){ document.getElementById('status').innerText='❌ الملف فاضي أو سكانر.'; isReading=false; return false; }
   document.getElementById('status').innerText='✅ اتقرأ صح! عدد الحروف: '+fullText.length; document.getElementById('output').innerHTML='<div class="page"><div><b>✅ اتقرأ صح!</b><br>'+fullText.slice(0,400)+'</div></div>'; isReading=false; return true;
  }catch(e){ document.getElementById('status').innerText='❌ مشكلة: '+e.message; isReading=false; return false; }
 }
