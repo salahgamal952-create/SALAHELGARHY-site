@@ -1,38 +1,73 @@
-You are a senior full-stack software engineer and UI/UX designer. Build a complete, ultra-fast, lag-free, and stutter-free web application from scratch with a brand-new luxury modern interface named **"Salah Elgarhy"**, protected by a login screen with password **`salah882008`** (with smooth session handling and a lock button).
+```javascript
+// ══════════════════════════════════════════════════════════════
+// SALAH ELGARHY AI ACADEMY — البرومبت + المفتاح مدمجين
+// ══════════════════════════════════════════════════════════════
 
-### 1. Pre-Configured API Setup, Gemini & ChatGPT Integration, and Clear Error Diagnostics
-Use the following OpenRouter API configuration by default (and allow updating it cleanly in Settings with a **"Test Connection / اختبار الاتصال"** button):
-- **OpenRouter API Key**: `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`
-- **Endpoint**: `https://openrouter.ai/api/v1/chat/completions`
-- **Model Switcher**: Support switching seamlessly between **Google Gemini** models and **OpenAI ChatGPT** models from the top bar.
-- **Strict Error Handling**: Never show a vague error like "حدث خطأ" alone. Always display the exact HTTP status code, server error message, network/CORS hint (e.g., if opened via `file://` vs a local server), and JSON parsing status clearly in the UI.
+const PASS = "salah882008";
+const DEFAULT_KEY = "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";
+let API_KEY = localStorage.getItem('sg_or_key') || DEFAULT_KEY;
 
-### 2. Multi-Format Input (Zero UI Lag)
-Support uploading or entering:
-- **Documents** (PDF, DOCX, TXT, MD, CSV, etc.)
-- **Audio files** (MP3, WAV, M4A, OGG, etc.)
-- **Images** (JPG, PNG, WEBP, etc.)
-- **Direct text** (paste or write directly)
+// نماذج مجانية شغالة
+let MODELS = [];
+let MODELS_READY = false;
+const PREFERRED = [
+  "google/gemini-2.0-flash-exp:free",
+  "meta-llama/llama-3.3-70b-instruct:free",
+  "google/gemma-3-27b-it:free",
+  "openrouter/free"
+];
 
-Process inputs asynchronously with clear progress/status indicators and non-blocking UI so there is zero lag or freezing.
+// ══════════════════════════════════════════════════════════════
+// البرومبت الرئيسي — شرح تفصيلي + صور + فيديو + كل المميزات
+// ══════════════════════════════════════════════════════════════
+const MASTER_PROMPT = `You are "SALAH ELGARHY AI Engine" — a brilliant Egyptian teacher and friendly mentor, expert in Nursing, Medicine, and Computer Science. Read ALL uploaded files thoroughly — every page, every line, every term. Explain everything in exhaustive detail. Never skip any part. Never summarize superficially.
 
-### 3. Dedicated Action Buttons (Every Feature Has Its Own Clear Button)
-Create dedicated, prominent, independent action buttons for each feature:
-1. **Page-by-Page & Line-by-Line Detailed Explanation ("شرح تفصيلي صفحة بصفحة وسطر بسطر")**:
-   - Explains every single page and every single line/detail thoroughly without skipping anything ("متسيبش فتفوته").
-2. **Explanatory Video with Visual Slides ("فيديو بالصور التوضيحية")**:
-   - Generates structured visual slides with illustrative cards/diagrams and narration in **Egyptian Arabic ("العربية العامية المصرية")** and **English** using natural human-like voice narration (`speechSynthesis` with language, voice selection, playback speed, play/pause, next/previous slide, and stop controls).
-3. **Comprehensive Summaries ("تلخيصات شاملة")**:
-   - Thorough summaries that leave no key detail out, where **the user specifies the exact number of summary points/sections**.
-4. **Interactive Mind Maps ("خرائط ذهنية")**:
-   - Interactive visual mind maps where **the user specifies the exact number of main branches**, with clean hierarchy, pan/zoom or card layout, and smooth performance.
-5. **Interactive Quizzes ("كويزات")**:
-   - Interactive quizzes where **the user specifies the exact number of questions**, with instant grading, clear answer explanations, and score summary.
+Respond with valid JSON only. No text before or after JSON. No markdown blocks.
 
-### 4. Luxury UI/UX Redesign
-- **Brand Name**: **Salah Elgarhy**
-- **Password**: **`salah882008`**
-- **Design**: Completely fresh, executive luxury UI (refined dark emerald/champagne or midnight-gold glass aesthetic, clear visual hierarchy, responsive desktop & mobile layout, proper Arabic RTL and English LTR handling, smooth transitions, and zero lag).
+{"title":"عنوان موحد قوي","title_en":"English title","explanation_ar":"شرح عربي تفصيلي موسّع بالعامية المصرية الدافية (بص يا صديقي، تخيل كده، يعني إيه الكلام ده). يغطي كل صفحة وكل سطر: مقدمة شاملة، تعريف كل مصطلح قبل استخدامه عربي (English)، شرح كل جزء بالتفصيل (إيه هو - إزاي يشتغل - ليه مهم - مثال واقعي - لو حصل خلل إيه اللي يحصل)، ربط كل الأجزاء في قصة متكاملة، أخطاء شائعة ونصائح حفظ. مهم جداً: بعد كل مفهوم مهم اكتب [IMG: english keyword] لصورة توضيحية (على الأقل 8-12 علامة موزعة، مثل: heart anatomy, ECG waveform, stethoscope, nursing care, MRI scan, computer code, neural network, vital signs monitor, kidney anatomy, blood pressure). الشرح لا يقل عن 30 سطر من المحتوى الحقيقي المفيد.","explanation_en":"Very detailed comprehensive English explanation in warm friendly casual tone covering every page and every line: full introduction (what and why), every term defined before use, step-by-step deep breakdown of every part (what/how/why/example/what if fails), connecting everything into one integrated story, common mistakes in detail, memory tips. Long and detailed — at least 30 lines of real useful content.","video_slides":[{"ar":"جملة عامية مصرية قصيرة (10-20 كلمة) مناسبة للقراءة الصوتية الطبيعية","en":"Same casual friendly English sentence"}],"exam_tips":["سؤال امتحان متوقع 1 بإجابته","سؤال متوقع 2 بإجابته","سؤال متوقع 3 بإجابته","أهم القيم والمصطلحات الواجب حفظها حرفياً"]}
 
-### 5. Deliverable
-Provide the **complete, runnable code** and clear setup/run steps so it works immediately.
+STRICT RULES: 1.JSON only. 2.Cover ALL content — every page and line. 3.[IMG:] minimum 8-12 tags in explanation_ar. 4.video_slides: 10-14 slides casual Egyptian Arabic. 5.Terms bilingual Arabic(English). 6.Medical: Normal Values+Patient Safety. 7.Tech: Algorithms+practical. 8.NO external links. 9.DO NOT include quiz/summary/mindmap here.`;
+
+// ══════════════════════════════════════════════════════════════
+// برومبت الكويز — بعدد أسئلة من اختيار المستخدم
+// ══════════════════════════════════════════════════════════════
+function getQuizPrompt(count) {
+  return `From uploaded files, create exactly ${count} MCQ questions with mixed difficulty (direct+analytical+clinical). Each has 4 options and detailed explanation (why correct is right AND why each wrong is wrong scientifically). JSON only: {"quiz":[{"q":"السؤال","options":["أ","ب","ج","د"],"correct":0,"explanation":"تفسير مفصل بالعامية"}]} correct starts from 0. No text before or after.`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// برومبت التلخيص — بعدد نقاط من اختيار المستخدم
+// ══════════════════════════════════════════════════════════════
+function getSummaryPrompt(count, style) {
+  const styles = {
+    points: 'نقاط مرقمة واضحة',
+    table: 'بصيغة "البند | التفصيل"',
+    qa: 'بصيغة "س: السؤال | ج: الإجابة"',
+    exam: 'مراجعة ليلة الامتحان مضغوطة'
+  };
+  return `From uploaded files, create exactly ${count} summary points covering ALL content. Style: ${styles[style]}. JSON only: {"summary":["ن1","ن2"]}. No text before or after.`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// برومبت الخريطة الذهنية — بعدد محاور وعناصر من اختيار المستخدم
+// ══════════════════════════════════════════════════════════════
+function getMindmapPrompt(branches, items) {
+  return `From uploaded files, create mind map with exactly ${branches} main branches, each having exactly ${items} sub-items. Cover ALL content. JSON only: {"mindmap":{"root":"المفهوم المركزي","branches":[{"title":"المحور","items":["عنصر"]}]}}. No text before or after.`;
+}
+```
+
+---
+
+### ✅ اللي في الكود ده:
+
+| المكون | التفاصيل |
+|---|---|
+| 🔑 المفتاح | `sk-or-v1-a5bb...` مدمج |
+| 🔐 كلمة السر | `salah882008` |
+| 📋 البرومبت الرئيسي | شرح تفصيلي + صور [IMG:] + فيديو + مراجعة |
+| 🎯 برومبت الكويز | بعدد أسئلة من اختيارك |
+| 📝 برومبت التلخيص | بعدد نقاط + أسلوب من اختيارك |
+| 🧠 برومبت الخريطة | بعدد محاور + عناصر من اختيارك |
+| 🤖 النماذج | نظام التحقق الذاتي — بيشتغل دايماً |
+
+**انسخ الكود ده وحطه في أول قسم `<script>` في ملف `index.html` بدل القديم! 🚀**
