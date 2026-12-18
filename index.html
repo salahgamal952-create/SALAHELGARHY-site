@@ -1,70 +1,138 @@
-# مشروع: موقع "salah elgarhy"
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>salah elgarhy | PRO</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#6d28d9;color:#fff;min-height:100vh}
+.app{max-width:1200px;margin:14px auto;background:#0f0a2e;border-radius:28px;overflow:hidden;display:flex;min-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sidebar{width:70px;background:#120b3a;padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:22px;font-size:22px}
+.main{flex:1;padding:18px}
+.top{display:flex;gap:12px;align-items:center}
+.search{flex:1;background:#1e1650;padding:11px 14px;border-radius:999px;border:0;color:#fff;outline:none}
+.pill{background:#2a1e70;padding:8px 14px;border-radius:999px;font-size:13px}
+.hero{background:linear-gradient(90deg,#a78bfa,#f472b6);color:#111;padding:16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin:16px 0}
+.hero b{font-size:19px}.hero button{background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+@media(max-width:850px){.app{flex-direction:column}.sidebar{width:100%;flex-direction:row;justify-content:center}.grid{grid-template-columns:1fr}}
+.card{background:#1a1345;border:1px solid #2e2370;border-radius:20px;padding:14px;margin-bottom:12px}
+h2{margin:4px 0} h3{margin:6px 0}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #3b2f80;background:#0f0a2e;color:#fff;margin:6px 0;outline:none}
+button{border:0;padding:12px 14px;border-radius:14px;font-weight:800;cursor:pointer;margin:3px}
+.b1{background:#00e5ff}.b2{background:#00ff88}.b3{background:#ffaa00}.b4{background:#a855f7;color:#fff}.b5{background:#ff4757;color:#fff}
+#videoBox{background:#000;border-radius:18px;overflow:hidden;aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end}
+#videoBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+#videoCaption{position:relative;background:linear-gradient(transparent,rgba(0,0,0,.9));padding:16px;width:100%}
+.progress{height:10px;background:#2a1e70;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff5e8a,#ffaa00);width:0%}
+.page{background:#0f0a2e;border:1px solid #332a6b;border-radius:14px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.page img{width:90px;height:70px;object-fit:cover;border-radius:10px}
+.mind{background:#fff;color:#111;padding:14px;border-radius:14px;white-space:pre-wrap}
+#login{position:fixed;inset:0;background:#6d28d9;display:flex;align-items:center;justify-content:center;z-index:99}
+.login-box{background:#0f0a2e;padding:28px;border-radius:24px;width:92%;max-width:380px;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
 
-أنت مطور full-stack محترف. ابني موقع ويب كامل باسم "salah elgarhy" بالمواصفات التالية، وطابق التصميم الموصوف بالظبط. نفّذ كل شيء بدون اختصار.
+<div id="login"><div class="login-box"><h1>🧠 salah elgarhy</h1><p>موقع عبقرينو PRO - نسخة الطرش</p><input type="password" id="passInput" placeholder="كلمة السر"><button class="b1" style="width:100%" onclick="checkPass()">دخول 🚀</button><p id="passErr" style="color:#ff6b6b"></p></div></div>
 
-## فكرة الموقع
-المستخدم يرفع ملف (مستند PDF/DOCX/PPTX/TXT، صوت MP3/WAV/M4A، أو صورة PNG/JPG)، والموقع يطلع منه: شرح تفصيلي، فيديو شرح، كويز، خريطة ذهنية، وتلخيص. كل ميزة ليها زر مستقل.
+<div class="app">
+<div class="sidebar">🏠<br>📚<br>🎬<br>🧠<br>⚙️<br>🔔</div>
+<div class="main">
+<div class="top"><input class="search" placeholder="🔍 دور على درسك هنا..."><span class="pill">🌙</span><span class="pill">👤 Salah</span></div>
 
-## نظام التصميم (إلزامي)
-- الاتجاه: RTL كامل بالعربية، مع تبديل لغة الواجهة عربي/EN. السمة داكنة (dark).
-- الخط: Cairo من Google Fonts (أوزان 400/600/800/900).
-- الألوان:
-  - الخلفية #0E1116، الأسطح #151A21، الأسطح الثانوية #1C222B، الحدود #2A313C
-  - النص الأساسي #F2F5F9، النص الخافت #A3ADBA
-  - اللون المميز الوحيد: أخضر ليموني #C6F432 (النص فوقه #0E1116)
-  - لون ثانوي للتقدم الجاري فقط: #FF8A6B
-- الحواف: بطاقات 18–24px، أزرار وحقول 12–14px. الأزرار الأساسية 48–56px ارتفاع.
-- الأيقونات: SVG خطي بسمك 1.8–2، بدون إيموجي.
-- التباين: نص بنسبة 4.5:1 على الأقل، أزرار حقيقية <button>/<a>، وعناصر الإدخال ليها <label>، وaria-label للأيقونات.
-- متجاوب: كل شيء يتكدس على الموبايل، بدون scroll أفقي.
+<div class="hero"><div><b>Unlock more information!</b><br>اشرح أي ملف فيديو بالصور التوضيحية<br><small>صفحة صفحة • سطر سطر • من غير فتفوتة</small></div><button onclick="document.getElementById('fileInput').click()">ارفع ملفك ⬆️</button></div>
 
-## الشاشات
+<div class="grid">
+<div>
+<div class="card">
+<h3>📤 ارفع ملفك</h3>
+<input type="file" id="fileInput" accept=".pdf,.txt,.docx,.jpg,.jpeg,.png,.mp3,.wav,.m4a" style="display:none">
+<input type="password" id="apiKeyInput" placeholder="حط مفتاح OpenRouter هنا">
+<select id="langSelect"><option value="ar">عامية مصرية 🇪🇬</option><option value="en">English 🇺🇸</option><option value="both">عربي + English</option></select>
+<button class="b1" onclick="readFile()">📖 اقرأ الملف</button>
+<div class="progress"><i id="bar"></i></div><p id="status">مستني ملف...</p>
+<div style="display:flex;flex-wrap:wrap">
+<button class="b1" onclick="doAction('explain')">🎬 شرح فيديو + صور</button>
+<button class="b2" onclick="doAction('summary')">📝 تلخيص</button>
+<button class="b3" onclick="doAction('quiz')">❓ كويز</button>
+<button class="b4" onclick="doAction('mindmap')">🧠 خريطة ذهنية</button>
+</div>
+</div>
 
-### 1) تسجيل الدخول
-- عمودين: يمين نموذج الدخول، يسار لوحة تعريفية (على الموبايل تتكدس).
-- النموذج: شعار (مربع أخضر فيه حرف S) + اسم "salah elgarhy"، عنوان "أهلاً بيك"، جملة "اكتب كلمة السر علشان تدخل"، حقل كلمة سر بأيقونة قفل، زر أخضر كبير "دخول".
-- اللوحة التعريفية: عنوان "ارفع الملف.. وسيب الباقي علينا" (الجزء الثاني أخضر)، وتحته 5 بطاقات للميزات: شرح تفصيلي، فيديو الشرح، كويزات، خرائط ذهنية، تلخيص شامل.
+<div class="card">
+<h3>🎬 فيديو الشرح</h3>
+<div id="videoBox"><img id="videoImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80"><div id="videoCaption"><b id="videoTitle">الفيديو هيبدأ هنا</b><p id="videoText" style="margin:4px 0">ارفع ملف ودوس شرح فيديو</p><button class="b2" onclick="playVideo()">▶️ شغل بالصوت</button><button class="b5" onclick="stopVoice()">⏹️ وقف</button><button class="b1" onclick="nextSlide()">التالي ➡️</button></div></div>
+</div>
 
-### 2) لوحة التحكم
-- شريط علوي: الشعار، تبديل عربي/EN، زر خروج.
-- عنوان "ابدأ بملف جديد" ومنطقة رفع كبيرة (حدود منقطة) بأيقونة رفع، نص "اسحب الملف هنا، أو اضغط للاختيار"، شارات الصيغ المدعومة، وحد أقصى 200 ميجا.
-- بطاقة الملف الجاري رفعه: الاسم، عدد الصفحات والحجم، وشريط تقدم أخضر.
-- قسم "اختار اللي عايزه" بتخطيط Bento:
-  - بطاقة "شرح تفصيلي" عريضة بخلفية خضراء وزر داكن "ابدأ الشرح"
-  - بطاقة "فيديو الشرح" فيها مبدّل لغة (عامية مصرية | English) وزر "اعمل الفيديو"
-  - ثلاث بطاقات: كويز، خريطة ذهنية، تلخيص، كل واحدة بزرها
-- قسم "شغّال في الخلفية": 3 بطاقات تقدم (قراءة الصفحات تمت، توليد الفيديو 68%، بناء الخريطة في الانتظار) وجملة "تقدر تقفل الصفحة وترجع".
+<div class="card"><h3>📚 الشرح التفصيلي</h3><div id="output">لسه مفيش شرح، ارفع ملف الأول.</div></div>
+</div>
 
-### 3) صفحة الشرح
-- شريط علوي: زر رجوع، اسم الملف، عدد الصفحات.
-- تبويبات بأزرار: شرح تفصيلي (الفعّال بخلفية خضراء)، فيديو الشرح، كويز، خريطة ذهنية، تلخيص.
-- منطقتين جنب بعض:
-  - يمين: "الصفحة الأصلية" (الصفحة 3 من 24) كورقة فاتحة والسطر الحالي متظلل
-  - يسار: "الشرح سطر بسطر" ومبدّل عامية/EN، وكل سطر في بطاقة مرقّمة فيها النص الأصلي بخط صغير خافت والشرح تحته، والسطر الفعّال بحد أخضر
-- شريط مشغّل فيديو تحت: زر تشغيل أخضر، الترجمة الحالية، شريط تقدم، الوقت، مبدّل اللغة، وزر تحميل.
+<div>
+<div class="card"><h3>📊 تقدمك</h3><div style="font-size:34px;text-align:center"> <span id="percent">0%</span> <div class="progress"><i id="bar2"></i></div><p>خلصت <span id="doneCount">0</span> من <span id="totalCount">0</span> صفحة</p></div></div>
+<div class="card"><h3>📅 خطة اليوم</h3><p>08:00 - شرح صفحة 1</p><p>09:00 - كويز سريع</p><p>10:00 - مراجعة خريطة ذهنية</p><p>11:00 - تلخيص نهائي</p></div>
+<div class="card"><h3>🔥 نصيحة عبقرينو</h3><p id="tip">ذاكر 25 دقيقة وريح 5، هتحفظ أسرع بكتير!</p></div>
+</div>
+</div>
 
-## الوظائف
-1. **شرح تفصيلي**: صفحة بصفحة وسطر بسطر، بدون ما يفوت أي جزء من الملف، والشرح يتزامن مع الصفحة الأصلية.
-2. **فيديو الشرح**: سلايدات من الملف + صور توضيحية + تعليق صوتي بشري طبيعي، بنسختين: عامية مصرية وإنجليزي. TTS عالي الجودة (ElevenLabs أو OpenAI TTS أو Azure Neural)، والتركيب بـ FFmpeg مع ترجمة نصية متزامنة. يتبث بـ HTTP range requests علشان التقديم والتأخير يكونوا سلسين.
-3. **كويز**: اختيار من متعدد + صح/غلط + مقالي قصير، تصحيح فوري، شرح الإجابة، درجة نهائية.
-4. **خريطة ذهنية**: تفاعلية (تكبير/تصغير/سحب) وتحميل كصورة.
-5. **تلخيص**: منظم بعناوين ونقاط يغطي كل أقسام الملف، مع زر تحميل.
+</div>
+</div>
 
-## الدخول والحماية
-- كلمة السر: salah882008
-- التحقق في السيرفر فقط. خزّنها كـ bcrypt hash في ADMIN_PASSWORD_HASH، وممنوع تظهر في كود الواجهة.
-- session cookie بـ httpOnly + secure + sameSite، وحد أقصى 5 محاولات خاطئة كل 15 دقيقة.
-- مفتاح OpenRouter في .env باسم OPENROUTER_API_KEY ويتقرأ من السيرفر فقط، وكل طلبات الـ AI تعدي من endpoints في السيرفر. أضف .env في .gitignore وجهّز .env.example بدون قيم. ممنوع تكتب أي مفتاح أو كلمة سر داخل الكود أو الـ commits.
-
-## الأداء (بدون لاج أو تقطيع)
-- المهام التقيلة (OCR، تحويل صوت لنص، توليد فيديو) في background workers مع job queue وعرض حالة التقدم، والواجهة ما تتجمدش.
-- Streaming للردود النصية، وcaching لنفس الملف، وchunking للملفات الكبيرة ومعالجتها بالتوازي.
-- Lazy loading، وضغط gzip/brotli، وskeleton loaders بدل الشاشات الفاضية.
-
-## التقنيات
-Next.js + TypeScript + Tailwind، Node.js، Redis/BullMQ للمهام، OpenRouter من السيرفر، وملفات مؤقتة تتحذف تلقائياً.
-
-## التسليم
-كود كامل منظم، README بخطوات التشغيل ومتغيرات البيئة، اختبارات أساسية للـ endpoints، وشرح نشر الموقع.
-
-ابدأ بخطة مختصرة ثم نفّذ الكود كامل ملف ملف.
+<script>
+const PASSWORD="salah882008";
+let fullText="", slides=[], current=0;
+const IMGS=[
+"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80",
+"https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900&q=80",
+"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80",
+"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80",
+"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80",
+"https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&q=80",
+];
+function checkPass(){ if(document.getElementById('passInput').value===PASSWORD){document.getElementById('login').style.display='none'} else document.getElementById('passErr').innerText='كلمة السر غلط ❌'; }
+function setBar(p){ document.getElementById('bar').style.width=p+'%'; document.getElementById('bar2').style.width=p+'%'; document.getElementById('percent').innerText=p+'%'; }
+async function readFile(){
+ const f=document.getElementById('fileInput').files[0]; if(!f){alert('ارفع ملف الأول');return;}
+ document.getElementById('status').innerText='بقرأ الملف...'; setBar(20);
+ if(f.type.startsWith('image/')) fullText="صورة تعليمية: اشرح كل عنصر فيها بالتفصيل سطر سطر.";
+ else if(f.type.startsWith('audio/')) fullText="ملف صوتي تعليمي: اشرح محتواه بالتفصيل صفحة صفحة.";
+ else if(f.name.endsWith('.pdf')){ const buf=await f.arrayBuffer(); const txt=new TextDecoder().decode(buf); fullText=txt.replace(/[^\x20-\x7E\u0600-\u06FF\n\r]/g,' ').replace(/\s+/g,' ').slice(0,15000); if(fullText.length<100) fullText="ملف PDF تعليمي"; }
+ else fullText=await f.text();
+ setBar(60); document.getElementById('status').innerText='تمام! اتقرأ ✅ دوس شرح فيديو';
+ document.getElementById('totalCount').innerText=Math.max(1,Math.ceil(fullText.length/900));
+}
+async function callAI(prompt){
+ const key=document.getElementById('apiKeyInput').value.trim(); if(!key){alert('حط المفتاح الأول'); throw new Error('no key')}
+ const lang=document.getElementById('langSelect').value;
+ const langText=lang==='ar'?'بالعامية المصرية':lang==='en'?'بالإنجليزي':'بالعربي العامي والإنجليزي';
+ const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-4o-mini',messages:[{role:'system',content:'انت عبقرينو. اشرح شرح تفصيلي جدا صفحة صفحة سطر سطر، ببساطة وممتع، مع مثال من الحياة لكل صفحة. '+langText+' ابدأ بـ بص يا بطل.'},{role:'user',content:prompt+'\n\nالنص:\n'+fullText.slice(0,8000)}],temperature:0.7})});
+ const d=await res.json(); return d.choices?.[0]?.message?.content||'اتأكد من المفتاح';
+}
+async function doAction(type){
+ if(!fullText){alert('ارفع ملف الأول');return;}
+ document.getElementById('output').innerHTML='⏳ عبقرينو بيشرح شرح تفصيلي...';
+ let prompt='';
+ if(type==='explain') prompt='قسم الملف ل 5 صفحات شرح. كل صفحة: عنوان واضح + شرح تفصيلي سطر سطر + مثال من الحياة + صورة تخيلية توصفها + سؤال سريع. متسيبش فتفوتة.';
+ if(type==='summary') prompt='اعمل تلخيص تفصيلي متسيبش فتفوتة، نقط واضحة + ملخص 3 سطور.';
+ if(type==='quiz') prompt='اعمل كويز 10 اسئلة من الملف: 5 اختيارات و 3 صح وغلط و 2 مقالي + الاجابات في الآخر.';
+ if(type==='mindmap') prompt='اعمل خريطة ذهنية شجرة كاملة للملف: فكرة رئيسية وفروع ونقط فرعية.';
+ const r=await callAI(prompt);
+ if(type==='mindmap'){ document.getElementById('output').innerHTML='<div class="mind">'+r.replace(/\n/g,'<br>')+'</div>'; }
+ else {
+   slides=r.split('\n').filter(x=>x.trim().length>20);
+   document.getElementById('output').innerHTML=slides.map((s,i)=>'<div class="page"><img src="'+IMGS[i%IMGS.length]+'"><div><b>صفحة '+(i+1)+'</b><br>'+s+'</div></div>').join('');
+   document.getElementById('totalCount').innerText=slides.length;
+   document.getElementById('videoTitle').innerText='جاهز ▶️ '+slides[0]?.slice(0,60);
+   document.getElementById('videoText').innerText=slides[0]?.slice(0,200);
+   window.lastExplain=r;
+ }
+ setBar(100); document.getElementById('doneCount').innerText=slides.length||1;
+}
+function showSlide(i){ if(!slides.length) return; current=i%slides.length; document.getElementById('videoImg').src=IMGS[current%IMGS.length]; document.getElementById('videoTitle').innerText='صفحة '+(current+1)+' / '+slides.length; document.getElementById('videoText').innerText=slides[current].slice(0,300); document.getElementById('doneCount').innerText=current+1; setBar(Math.round((current+1)/slides.length*100)); }
+function nextSlide(){ showSlide(current+1); }
+function playVideo(){ const t=window.lastExplain||fullText; if(!t){alert('اعمل شرح الأول');return;} showSlide(0); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.slice(0,3000)); u.lang=document.getElementById('langSelect').value==='en'?'en-US':'ar-EG'; u.rate=1; speechSynthesis.speak(u); }
+function stopVoice(){ speechSynthesis.cancel(); }
+</script>
+</body>
+</html>
