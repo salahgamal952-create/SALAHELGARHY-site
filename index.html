@@ -31,12 +31,11 @@ button{border:0;padding:12px 14px;border-radius:14px;font-weight:800;cursor:poin
 <div class="app"><div class="main">
 <div class="hero"><div><b>salah elgarhy - عبقرينو PRO</b><br>اشرح أي ملف • صفحة صفحة • سطر سطر • بالصور</div><button onclick="document.getElementById('fileInput').click()">ارفع ملفك ⬆️</button></div>
 <div class="card">
-<h3>📤 1- ارفع ملفك</h3>
+<h3>📤 ارفع ملفك</h3>
 <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,.mp3,.wav,.m4a" style="display:none">
 <p id="fileName" style="color:#00ff88">مفيش ملف مرفوع لسه</p>
 <input type="password" id="apiKeyInput" placeholder="حط مفتاح OpenRouter هنا - مش في الكود">
 <select id="langSelect"><option value="ar">عامية مصرية 🇪🇬</option><option value="en">English 🇺🇸</option><option value="both">عربي + English</option></select>
-<button class="b1" onclick="readFile()">📖 اقرأ الملف صح</button>
 <p id="status">مستني ملف...</p>
 <div><button class="b1" onclick="doAction('explain')">🎬 شرح فيديو + صور</button><button class="b2" onclick="doAction('summary')">📝 تلخيص</button><button class="b3" onclick="doAction('quiz')">❓ كويز</button><button class="b4" onclick="doAction('mindmap')">🧠 خريطة ذهنية</button></div>
 </div>
@@ -45,15 +44,24 @@ button{border:0;padding:12px 14px;border-radius:14px;font-weight:800;cursor:poin
 </div></div>
 <script>
 const PASSWORD="salah882008";
-let fullText="", imageBase64="", slides=[], current=0;
+let fullText="", imageBase64="", slides=[], current=0, isReading=false;
 const IMGS=["https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80","https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900&q=80","https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80","https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80","https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80"];
 function checkPass(){ if(document.getElementById('passInput').value===PASSWORD){document.getElementById('login').style.display='none'} else document.getElementById('passErr').innerText='كلمة السر غلط ❌'; }
-document.getElementById('fileInput').addEventListener('change',e=>{ if(e.target.files[0]) document.getElementById('fileName').innerText='📄 الملف: '+e.target.files[0].name; });
+
+// التعديل الجديد: أول ما تختار الملف يتقرأ لوحده
+document.getElementById('fileInput').addEventListener('change', async e=>{
+  if(e.target.files[0]){
+    document.getElementById('fileName').innerText='📄 الملف: '+e.target.files[0].name;
+    await readFile();
+  }
+});
 
 async function readFile(){
  const f=document.getElementById('fileInput').files[0];
- if(!f){alert('دوس ارفع ملفك الأول واختار ملف');return;}
- document.getElementById('status').innerText='⏳ بقرأ الملف بجد دلوقتي...';
+ if(!f) return false;
+ if(isReading) return true;
+ isReading=true;
+ document.getElementById('status').innerText='⏳ بقرأ الملف... استنى 3 ثواني';
  fullText=""; imageBase64="";
  try{
   if(f.type.startsWith('image/')){
@@ -63,7 +71,7 @@ async function readFile(){
   } else if(f.name.endsWith('.pdf')){
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const buf=await f.arrayBuffer();
-    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    const pdf=await pdfjsLib.getDocument({data:[STRIPPED]
     let all="";
     for(let i=1;i<=pdf.numPages;i++){ const page=await pdf.getPage(i); const tc=await page.getTextContent(); const txt=tc.items.map(it=>it.str).join(' '); all+="\n--- صفحة "+i+" ---\n"+txt; }
     fullText=all;
@@ -72,14 +80,15 @@ async function readFile(){
     const out=await mammoth.extractRawText({arrayBuffer:buf});
     fullText=out.value;
   } else if(f.type.startsWith('audio/')){
-    fullText="ملف صوتي تعليمي. اشرح الموضوع المتوقع منه بالتفصيل، واطلب من الطالب يكتب أهم النقط اللي سمعها.";
+    fullText="ملف صوتي تعليمي. اشرح الموضوع المتوقع منه بالتفصيل.";
   } else {
     fullText=await f.text();
   }
-  if(!fullText || fullText.trim().length<5){ document.getElementById('status').innerText='❌ الملف ده فاضي أو صور سكانر مش بتتقرأ. جرب ملف PDF نصي أو صورة واضحة.'; return; }
-  document.getElementById('status').innerText='✅ اتقرأ صح! عدد الحروف: '+fullText.length+' - دوس شرح فيديو';
-  document.getElementById('output').innerHTML='<div class="page"><div><b>✅ اتقرأ صح!</b><br>أول 400 حرف من الملف:<br>'+fullText.slice(0,400)+'</div></div>';
- }catch(e){ document.getElementById('status').innerText='❌ حصل مشكلة في القراءة: '+e.message; }
+  if(!fullText || fullText.trim().length<5){ document.getElementById('status').innerText='❌ الملف ده فاضي أو صور سكانر. جرب PDF نصي أو صورة واضحة.'; isReading=false; return false; }
+  document.getElementById('status').innerText='✅ اتقرأ صح! عدد الحروف: '+fullText.length+' - دوس شرح دلوقتي';
+  document.getElementById('output').innerHTML='<div class="page"><div><b>✅ اتقرأ صح!</b><br>أول 400 حرف:<br>'+fullText.slice(0,400)+'</div></div>';
+  isReading=false; return true;
+ }catch(e){ document.getElementById('status').innerText='❌ مشكلة في القراءة: '+e.message; isReading=false; return false; }
 }
 
 async function callAI(prompt){
@@ -87,23 +96,22 @@ async function callAI(prompt){
  if(!key){alert('حط المفتاح في الخانة اللي فوق الأول'); throw new Error('no key');}
  const lang=document.getElementById('langSelect').value;
  const langText=lang==='ar'?'بالعامية المصرية':lang==='en'?'بالإنجليزي':'بالعربي العامي والإنجليزي';
- // برومبت عبقرينو الشغال
- const systemPrompt=`انت عبقرينو، مدرس عبقري وصاحبك في موقع salah elgarhy. اشرح أي ملف: PDF / Word / صورة / صوت.
- قواعدك: ابدأ بـ بص يا بطل. قسم الشرح صفحة صفحة سطر سطر. كل صفحة: عنوان + شرح تفصيلي + مثال من الحياة (كورة، بلايستيشن، أكل) + وصف صورة توضيحية + سؤال سريع. بعد كل صفحة ترجمة إنجليزي سهلة. ممنوع تسيب فتفوتة. كلام سهل، جمل قصيرة، بصوت انسان عادي. الشرح ${langText}.`;
+ const systemPrompt=`انت عبقرينو، مدرس عبقري وصاحبك في موقع salah elgarhy. اشرح أي ملف: PDF / Word / صورة / صوت. قواعدك: ابدأ بـ بص يا بطل. قسم الشرح صفحة صفحة سطر سطر. كل صفحة: عنوان + شرح تفصيلي + مثال من الحياة (كورة، بلايستيشن، أكل) + وصف صورة توضيحية + سؤال سريع. بعد كل صفحة ترجمة إنجليزي سهلة. ممنوع تسيب فتفوتة. كلام سهل، جمل قصيرة، بصوت انسان عادي. الشرح ${langText}.`;
  let messages=[{role:'system',content:systemPrompt}];
- if(imageBase64){
-   messages.push({role:'user',content:[{type:'text',text:prompt},{type:'image_url',image_url:{url:imageBase64}}]});
- } else {
-   messages.push({role:'user',content:prompt+'\n\nنص الملف:\n'+fullText.slice(0,12000)});
- }
- const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://salah-elgarhy.github.io','X-Title':'salah elgarhy'},body:JSON.stringify({model:imageBase64?'openai/gpt-4o-mini':'openai/gpt-4o-mini',messages,temperature:0.7})});
+ if(imageBase64){ messages.push({role:'user',content:[{type:'text',text:prompt},{type:'image_url',image_url:{url:imageBase64}}]}); }
+ else { messages.push({role:'user',content:prompt+'\n\nنص الملف:\n'+fullText.slice(0,12000)}); }
+ const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-4o-mini',messages,temperature:0.7})});
  const d=await res.json();
  if(d.error){ return 'خطأ من المفتاح: '+d.error.message; }
- return d.choices?.[0]?.message?.content||'مفيش رد من الموديل';
+ return d.choices?.[0]?.message?.content||'مفيش رد';
 }
 
 async function doAction(type){
- if(!fullText){alert('اقرأ الملف الأول');return;}
+ // التعديل الجديد: لو لسه مقرهوش، اقراه لوحده قبل الشرح
+ if(!fullText){
+   if(document.getElementById('fileInput').files[0]){ const ok=await readFile(); if(!ok) return; }
+   else { alert('ارفع ملف الأول من زرار ارفع ملفك فوق'); return; }
+ }
  document.getElementById('output').innerHTML='⏳ عبقرينو بيشرح شرح تفصيلي... ثواني';
  let prompt='';
  if(type==='explain') prompt='اشرح الملف ده شرح تفصيلي جدا، صفحة صفحة سطر سطر، قسمه لـ 5 صفحات، كل صفحة عنوان + شرح + مثال + وصف صورة + سؤال. متسيبش فتفوتة.';
