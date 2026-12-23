@@ -1,87 +1,303 @@
+هتأكد الأول من وضع OpenRouter الحالي، عشان ما أبعتلكش حاجة على أساس معلومة غلط.
+
+يا صلاح، **امسح المفتاح اللي بعته ده واعمل واحد جديد، ومتحطوش جوه الكود.** موقعك على GitHub عام، وOpenRouter [بيكتشف المفاتيح المكشوفة هناك](https://openrouter.ai/docs/api_reference/authentication)، وأي حد [ممكن يستخدمها](https://openrouter.ai/blog/tutorials/llm-api-key-leaked/). عشان كده الموقع هيطلب المفتاح مرة واحدة ويحفظه في متصفحك.
+
+الكود ده فيه البرومبت جواه، وبيشرح الـPDF **صفحة صفحة**، وكل صفحة صورتها جنب شرحها سطر سطر. انسخه كله مكان `index.html`:
+
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>salah elgarhy | PRO</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SALAH ELGARHY</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#6d28d9;color:#fff}
-.app{max-width:1100px;margin:14px auto;background:#0f0a2e;border-radius:28px;overflow:hidden;min-height:92vh}
-.main{padding:18px}
-.hero{background:linear-gradient(90deg,#a78bfa,#f472b6);color:#111;padding:16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
-.hero button{background:#111;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:800;cursor:pointer}
-.card{background:#1a1345;border:1px solid #2e2370;border-radius:20px;padding:14px;margin-bottom:12px}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #3b2f80;background:#0f0a2e;color:#fff;margin:6px 0}
-button{border:0;padding:12px 14px;border-radius:14px;font-weight:800;cursor:pointer;margin:3px}
-.b1{background:#00e5ff}.b2{background:#00ff88}.b3{background:#ffaa00}.b4{background:#a855f7;color:#fff}.b5{background:#ff4757;color:#fff}
-#videoBox{background:#000;border-radius:18px;aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end;overflow:hidden}
-#videoBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
-#videoCaption{position:relative;background:linear-gradient(transparent,rgba(0,0,0,.9));padding:14px;width:100%}
-.page{background:#0f0a2e;border:1px solid #332a6b;border-radius:14px;padding:12px;margin:8px 0;display:flex;gap:10px}
-.page img{width:90px;height:70px;object-fit:cover;border-radius:10px}
-.mind{background:#fff;color:#111;padding:14px;border-radius:14px;white-space:pre-wrap}
+*{box-sizing:border-box;font-family:Cairo,Tahoma,sans-serif}
+body{margin:0;min-height:100vh;color:#eef2ff;line-height:1.9;background:radial-gradient(circle at 80% 0,#1e2a5e,transparent 45%),radial-gradient(circle at 0 60%,#3b1d5e,transparent 40%),#070a16}
+.wrap{max-width:950px;margin:auto;padding:16px}
+h1{font-size:2.4rem;text-align:center;margin:20px;background:linear-gradient(90deg,#f7d774,#fff3c4,#d4a017);-webkit-background-clip:text;color:transparent}
+.card{background:#111833ee;border:1px solid #d4a01755;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0007;animation:up .4s}
+@keyframes up{from{opacity:0;transform:translateY(15px)}}
+button{background:linear-gradient(135deg,#f7d774,#d4a017);border:0;border-radius:12px;padding:10px 18px;margin:4px;font-weight:bold;cursor:pointer;color:#111}
+input,select{padding:11px;border-radius:12px;border:1px solid #445;background:#080c1c;color:#fff;margin:4px;max-width:100%}
+img{width:100%;border-radius:14px;background:#fff}
+.hide{display:none}.center{text-align:center}
+.line{border-right:4px solid #d4a017;padding:6px 12px;margin:12px 0;background:#ffffff08;border-radius:10px}
+.src{color:#f7d774;font-weight:bold}.en{direction:ltr;text-align:left;color:#a5d8ff}
+.flow span{display:inline-block;border:1px solid #7dd3fc;border-radius:10px;padding:4px 12px;margin:4px;animation:up .6s}
+.branch{display:inline-block;vertical-align:top;min-width:220px;margin:6px;padding:12px;border:1px solid #d4a017;border-radius:14px}
+.ok{background:#16a34a;color:#fff}.no{background:#dc2626;color:#fff}
+.opt{display:block;width:100%;text-align:right}
 </style>
 </head>
 <body>
-<div class="app"><div class="main">
-<div class="hero"><div><b>salah elgarhy - عبقرينو PRO ✅ شغال</b><br>اشرح أي ملف • صفحة صفحة • سطر سطر • بالصور</div><button onclick="document.getElementById('fileInput').click()">ارفع ملفك ⬆️</button></div>
-<div class="card">
-<h3>📤 ارفع ملفك</h3>
-<input type="file" id="fileInput" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,.mp3,.wav,.m4a" style="display:none">
-<p id="fileName" style="color:#00ff88">مفيش ملف مرفوع لسه - دوس ارفع ملفك فوق</p>
-<input type="password" id="apiKeyInput" placeholder="حط مفتاح OpenRouter هنا">
-<select id="langSelect"><option value="ar">عامية مصرية 🇪🇬</option><option value="en">English 🇺🇸</option><option value="both">عربي + English</option></select>
-<p id="status">مستني ملف...</p>
-<div><button class="b1" onclick="doAction('explain')">🎬 شرح فيديو + صور</button><button class="b2" onclick="doAction('summary')">📝 تلخيص</button><button class="b3" onclick="doAction('quiz')">❓ كويز</button><button class="b4" onclick="doAction('mindmap')">🧠 خريطة ذهنية</button></div>
+<div class="wrap">
+<h1>SALAH ELGARHY</h1>
+
+<div id="login" class="card center">
+  <input type="password" id="pass" placeholder="كلمة السر">
+  <button onclick="login()">دخول</button>
 </div>
-<div class="card"><h3>🎬 فيديو الشرح</h3><div id="videoBox"><img id="videoImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80"><div id="videoCaption"><b id="videoTitle">الفيديو هيبدأ هنا</b><p id="videoText">ارفع ملف ودوس شرح</p><button class="b2" onclick="playVideo()">▶️ شغل بالصوت</button><button class="b5" onclick="stopVoice()">⏹️ وقف</button><button class="b1" onclick="nextSlide()">التالي ➡️</button></div></div></div>
-<div class="card"><h3>📚 الشرح التفصيلي</h3><div id="output">لسه مفيش شرح، ارفع ملف الأول.</div></div>
-</div></div>
+
+<div id="app" class="hide">
+  <div class="card">
+    <input type="password" id="key" placeholder="مفتاح OpenRouter (مرة واحدة)" dir="ltr">
+    <button onclick="saveKey()">حفظ المفتاح</button><br>
+    <select id="model">
+      <option value="openrouter/free">مجاني تلقائي (موصى به)</option>
+      <option value="google/gemma-4-31b-it:free">Google Gemma 4</option>
+      <option value="nvidia/nemotron-3.5-super-vl:free">NVIDIA Nemotron VL</option>
+    </select>
+    <input id="custom" dir="ltr" placeholder="أو اسم موديل مدفوع من OpenRouter">
+  </div>
+
+  <div class="card center">
+    <input type="file" id="files" multiple accept=".pdf,.docx,.txt,.md,.mp3,.wav,image/*"><br>
+    <button onclick="start()">⚡ اشرح كل حاجة</button>
+    <button onclick="resume()">▶ كمّل الناقص</button>
+    <button onclick="stopWork()">⏹ وقف</button>
+    <div id="status"></div>
+  </div>
+
+  <div class="card center">
+    <button onclick="show('pages')">📖 الشرح</button>
+    <button onclick="show('video')">🎬 الفيديو</button>
+    <button onclick="show('sum')">📝 التلخيص</button>
+    <button onclick="show('map')">🧠 الخريطة</button>
+    <button onclick="show('quiz')">🎯 الكويز</button>
+  </div>
+
+  <div id="pages" class="tab"></div>
+
+  <div id="video" class="tab hide card center">
+    <select id="lang"><option value="both">عربي + English</option><option value="ar">عربي</option><option value="en">English</option></select>
+    <select id="voiceAr"></select><select id="voiceEn"></select><br>
+    <button onclick="play()">▶ تشغيل</button>
+    <button onclick="pause()">⏸ إيقاف مؤقت</button>
+    <button onclick="pos=0;play()">⏮ من الأول</button>
+    <div id="count"></div><img id="vimg" class="hide"><h2 id="caption"></h2>
+  </div>
+
+  <div id="sum" class="tab hide card">
+    عدد النقاط: <input type="number" id="nSum" value="10" min="1" max="60">
+    <button onclick="makeSummary()">لخّص</button><div id="sumOut"></div>
+  </div>
+
+  <div id="map" class="tab hide card">
+    الفروع: <input type="number" id="nBr" value="4" min="2" max="10">
+    العناصر في كل فرع: <input type="number" id="nIt" value="3" min="1" max="10">
+    <button onclick="makeMap()">ارسم</button><div id="mapOut" class="center"></div>
+  </div>
+
+  <div id="quiz" class="tab hide card">
+    عدد الأسئلة: <input type="number" id="nQ" value="10" min="1" max="40">
+    <button onclick="makeQuiz()">اعمل الكويز</button><div id="quizOut"></div>
+  </div>
+</div>
+</div>
+
 <script>
-let fullText="", imageBase64="", slides=[], current=0, isReading=false;
-const IMGS=["https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80","https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900&q=80","https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80","https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80"];
-document.getElementById('fileInput').addEventListener('change', async e=>{ if(e.target.files[0]){ document.getElementById('fileName').innerText='📄 الملف: '+e.target.files[0].name; await readFile(); }});
-async function readFile(){
- const f=document.getElementById('fileInput').files[0]; if(!f) return false; if(isReading) return true; isReading=true;
- document.getElementById('status').innerText='⏳ بقرأ الملف...'; fullText=""; imageBase64="";
- try{
-  if(f.type.startsWith('image/')){ imageBase64=await new Promise(res=>{const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f);}); fullText="هذه صورة تعليمية. اشرح كل عنصر فيها بالتفصيل."; document.getElementById('videoImg').src=imageBase64; }
-  else if(f.name.endsWith('.pdf')){ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; const buf=await f.arrayBuffer(); const pdf=await pdfjsLib.getDocument({data:[STRIPPED] let all=""; for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i); const tc=await page.getTextContent(); all+="\n--- صفحة "+i+" ---\n"+tc.items.map(it=>it.str).join(' ');} fullText=all; }
-  else if(f.name.endsWith('.docx')){ const buf=await f.arrayBuffer(); const out=await mammoth.extractRawText({arrayBuffer:buf}); fullText=out.value; }
-  else if(f.type.startsWith('audio/')){ fullText="ملف صوتي تعليمي."; }
-  else { fullText=await f.text(); }
-  if(!fullText||fullText.trim().length<5){ document.getElementById('status').innerText='❌ الملف فاضي أو سكانر.'; isReading=false; return false; }
-  document.getElementById('status').innerText='✅ اتقرأ صح! عدد الحروف: '+fullText.length; document.getElementById('output').innerHTML='<div class="page"><div><b>✅ اتقرأ صح!</b><br>'+fullText.slice(0,400)+'</div></div>'; isReading=false; return true;
- }catch(e){ document.getElementById('status').innerText='❌ مشكلة: '+e.message; isReading=false; return false; }
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let items=[],busy=false,stop=false,ctrl=null,pos=0,run=0;
+
+function login(){ if($('pass').value==='salah882008'){$('login').classList.add('hide');$('app').classList.remove('hide');$('key').value=localStorage.getItem('orkey')||'';voices();} else alert('كلمة السر غلط'); }
+function saveKey(){ localStorage.setItem('orkey',$('key').value.trim()); alert('تم الحفظ في متصفحك'); }
+function show(id){ document.querySelectorAll('.tab').forEach(t=>t.classList.add('hide')); $(id).classList.remove('hide'); }
+function status(t){ $('status').textContent=t; }
+function stopWork(){ stop=true; ctrl&&ctrl.abort(); }
+
+const dataURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});
+
+async function shrink(file){
+  const b=await createImageBitmap(file), k=Math.min(1,1500/Math.max(b.width,b.height));
+  const c=document.createElement('canvas'); c.width=b.width*k; c.height=b.height*k;
+  c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.85);
 }
-async function callAI(prompt){
- const key=document.getElementById('apiKeyInput').value.trim(); if(!key){alert('حط المفتاح الأول'); throw new Error('no key');}
- const lang=document.getElementById('langSelect').value; const langText=lang==='ar'?'بالعامية المصرية':lang==='en'?'بالإنجليزي':'بالعربي العامي والإنجليزي';
- const systemPrompt=`انت عبقرينو، مدرس عبقري في موقع salah elgarhy. اشرح صفحة صفحة سطر سطر. كل صفحة: عنوان + شرح تفصيلي + مثال من الحياة + وصف صورة + سؤال. بعد كل صفحة ترجمة انجليزي. ممنوع تسيب فتفوتة. الشرح ${langText}. ابدأ بـ بص يا بطل.`;
- let messages=[{role:'system',content:systemPrompt}];
- if(imageBase64) messages.push({role:'user',content:[{type:'text',text:prompt},{type:'image_url',image_url:{url:imageBase64}}]});
- else messages.push({role:'user',content:prompt+'\n\nنص الملف:\n'+fullText.slice(0,12000)});
- const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-4o-mini',messages,temperature:0.7})});
- const d=await res.json(); if(d.error) return 'خطأ من المفتاح: '+d.error.message; return d.choices?.[0]?.message?.content||'مفيش رد';
+
+async function prepare(){
+  items=[];
+  for(const f of $('files').files){
+    const ext=f.name.split('.').pop().toLowerCase();
+    if(ext==='pdf'){
+      const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      for(let n=1;n<=pdf.numPages;n++){
+        status(`بجهز ${f.name} صفحة ${n} من ${pdf.numPages}`);
+        const p=await pdf.getPage(n), v=p.getViewport({scale:1.6}), c=document.createElement('canvas');
+        c.width=v.width; c.height=v.height;
+        await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+        items.push({name:`${f.name} - صفحة ${n}`,img:c.toDataURL('image/jpeg',.8)});
+      }
+    } else if(f.type.startsWith('image/')){
+      items.push({name:f.name,img:await shrink(f)});
+    } else if(ext==='mp3'||ext==='wav'){
+      if(f.size>15e6){alert(f.name+': الصوت أكبر من 15MB، قسمه');continue;}
+      items.push({name:f.name,audio:{data:(await dataURL(f)).split(',')[1],format:ext}});
+    } else if(['docx','txt','md'].includes(ext)){
+      const t=ext==='docx'?(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value:await f.text();
+      for(let i=0,n=1;i<t.length;i+=2500,n++) items.push({name:`${f.name} - جزء ${n}`,text:t.slice(i,i+2500)});
+    } else alert(f.name+': النوع ده مش مدعوم، حوّله PDF');
+  }
 }
-async function doAction(type){
- if(!fullText){ if(document.getElementById('fileInput').files[0]){ const ok=await readFile(); if(!ok) return; } else { alert('ارفع ملف الأول'); return; } }
- document.getElementById('output').innerHTML='⏳ عبقرينو بيشرح...';
- let prompt='';
- if(type==='explain') prompt='اشرح الملف شرح تفصيلي جدا، 5 صفحات، كل صفحة عنوان + شرح + مثال + وصف صورة + سؤال. متسيبش فتفوتة.';
- if(type==='summary') prompt='تلخيص جامد للملف، نقط واضحة، متسيبش معلومة مهمة + ملخص 3 سطور.';
- if(type==='quiz') prompt='كويز 10 اسئلة: 5 اختيارات و 3 صح وغلط و 2 مقالي + الاجابات.';
- if(type==='mindmap') prompt='خريطة ذهنية شجرة كاملة: فكرة رئيسية وفروع ونقط فرعية.';
- const r=await callAI(prompt);
- if(type==='mindmap'){ document.getElementById('output').innerHTML='<div class="mind">'+r.replace(/\n/g,'<br>')+'</div>'; }
- else { slides=r.split('\n').filter(x=>x.trim().length>20); document.getElementById('output').innerHTML=slides.map((s,i)=>'<div class="page"><img src="'+(imageBase64||IMGS[i%IMGS.length])+'"><div><b>صفحة '+(i+1)+'</b><br>'+s+'</div></div>').join(''); document.getElementById('videoTitle').innerText='جاهز ▶️'; document.getElementById('videoText').innerText=slides[0]?.slice(0,250); window.lastExplain=r; }
+
+async function ask(content,audio){
+  const key=localStorage.getItem('orkey');
+  if(!key) throw {fatal:true,message:'احفظ المفتاح الأول'};
+  const model=audio?'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free':($('custom').value.trim()||$('model').value);
+  ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),150000);
+  try{
+    const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ctrl.signal,
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+      body:JSON.stringify({model,max_tokens:12000,messages:[{role:'user',content}]})});
+    const d=await r.json();
+    if(d.error){
+      const msg={401:'المفتاح غلط أو متوقف',402:'الرصيد مش كفاية',429:'وصلت لحد الطلبات. استنى دقيقة، ولو خلص حد اليوم كمّل بكرة'}[r.status];
+      throw {fatal:!!msg,message:msg||d.error.message};
+    }
+    const out=d.choices?.[0]?.message?.content;
+    if(!out) throw {message:'رد فاضي'};
+    return out;
+  } finally { clearTimeout(t); }
 }
-function showSlide(i){ if(!slides.length) return; current=i%slides.length; document.getElementById('videoImg').src=imageBase64||IMGS[current%IMGS.length]; document.getElementById('videoTitle').innerText='صفحة '+(current+1)+' / '+slides.length; document.getElementById('videoText').innerText=slides[current].slice(0,300); }
-function nextSlide(){ showSlide(current+1); }
-function playVideo(){ const t=window.lastExplain||fullText; if(!t){alert('اعمل شرح الأول');return;} showSlide(0); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.slice(0,3000)); u.lang=document.getElementById('langSelect').value==='en'?'en-US':'ar-EG'; speechSynthesis.speak(u); }
-function stopVoice(){ speechSynthesis.cancel(); }
+
+function json(s){ try{return JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));}catch(e){return null;} }
+
+const PROMPT=`أنت مدرس مصري شاطر في التمريض والطب وعلوم الحاسب. المرفق جزء واحد من مادة دراسية (صفحة أو صورة أو نص أو تسجيل صوتي).
+اشرحه كله بالترتيب سطر سطر وجملة جملة، من غير ما تسيب أي عنوان أو نقطة أو رقم أو جدول أو رسمة. عرّف كل مصطلح.
+الشرح العربي بالعامية المصرية الواضحة، ومعاه شرح إنجليزي. لو حاجة مش مقروءة قول إنها مش مقروءة، ومتألفش.
+رد بـ JSON فقط:
+{"title":"عنوان الجزء","lines":[{"src":"السطر الأصلي","ar":"شرحه بالتفصيل وبمثال","en":"detailed explanation"}],"figure":"شرح الرسومات والجداول أو فاضي","flow":["خطوة أو فكرة بالترتيب"],"points":["كل معلومة مهمة"],"slides":[{"ar":"كلام المدرس في الفيديو بالعامي","en":"same in English"}]}
+اعمل من 2 إلى 5 slides تغطي الجزء كله.`;
+
+async function explain(i){
+  const it=items[i], c=[{type:'text',text:PROMPT+(it.text?'\n\nالنص:\n'+it.text:'')}];
+  if(it.img) c.push({type:'image_url',image_url:{url:it.img}});
+  if(it.audio) c.push({type:'input_audio',input_audio:it.audio});
+  const raw=await ask(c,!!it.audio);
+  let d=json(raw);
+  if(!d||!d.lines) d={title:it.name,lines:[{src:'الشرح',ar:raw,en:''}],points:[raw],slides:[{ar:raw,en:''}]};
+  it.res=d; render(i);
+}
+
+function render(i){
+  const it=items[i], d=it.res; let box=$('p'+i);
+  box.innerHTML=`<h2>${esc(it.name)}: ${esc(d.title)}</h2>`+
+    (it.img?`<img src="${it.img}" loading="lazy">`:'')+
+    `<div class="flow">${(d.flow||[]).map(x=>`<span>${esc(x)}</span>`).join(' ⬅ ')}</div>`+
+    d.lines.map(l=>`<div class="line"><div class="src">${esc(l.src)}</div><div>${esc(l.ar)}</div><div class="en">${esc(l.en)}</div></div>`).join('')+
+    (d.figure?`<p>🖼 ${esc(d.figure)}</p>`:'');
+}
+
+async function start(){
+  if(busy) return;
+  if(!$('files').files.length) return alert('اختار ملف');
+  busy=true; pos=0; $('pages').innerHTML='';
+  ['sumOut','mapOut','quizOut'].forEach(x=>$(x).innerHTML='');
+  try{ await prepare(); } catch(e){ busy=false; return status('مقدرتش أقرا الملف: '+e.message); }
+  items.forEach((it,i)=>$('pages').insertAdjacentHTML('beforeend',`<div class="card" id="p${i}">⏳ ${esc(it.name)}</div>`));
+  busy=false; show('pages'); resume();
+}
+
+async function resume(){
+  if(busy||!items.length) return;
+  busy=true; stop=false; let err='';
+  for(let i=0;i<items.length&&!stop;i++){
+    if(items[i].res) continue;
+    status(`بشرح ${i+1} من ${items.length} ...`);
+    try{ await explain(i); }
+    catch(e){ err=e.message||'خطأ'; $('p'+i).textContent=`❌ ${items[i].name}: ${err}`; if(e.fatal) break; }
+    await sleep(3500);
+  }
+  busy=false;
+  const done=items.filter(x=>x.res).length;
+  status(`تم شرح ${done} من ${items.length}`+(done<items.length?` — دوس "كمّل الناقص". ${err}`:' ✅'));
+}
+
+/* الفيديو */
+function voices(){
+  const all=speechSynthesis.getVoices();
+  for(const [id,l] of [['voiceAr','ar'],['voiceEn','en']]){
+    const list=all.filter(v=>v.lang.startsWith(l)).sort((a,b)=>score(b)-score(a));
+    $(id).innerHTML=list.map(v=>`<option>${esc(v.name)}</option>`).join('');
+  }
+}
+const score=v=>(/natural/i.test(v.name)?4:0)+(v.lang==='ar-EG'?2:0)+(/google/i.test(v.name)?1:0);
+speechSynthesis.onvoiceschanged=voices;
+
+function say(text,l){
+  return new Promise(ok=>{
+    const u=new SpeechSynthesisUtterance(text), name=$(l==='ar'?'voiceAr':'voiceEn').value;
+    u.voice=speechSynthesis.getVoices().find(v=>v.name===name)||null;
+    u.lang=u.voice?u.voice.lang:(l==='ar'?'ar-EG':'en-US');
+    u.onend=u.onerror=ok; speechSynthesis.speak(u);
+  });
+}
+
+async function play(){
+  const list=[]; items.forEach(it=>(it.res?.slides||[]).forEach(s=>{
+    for(const l of ['ar','en']) if(($('lang').value==='both'||$('lang').value===l)&&s[l]) list.push({l,t:s[l],img:it.img,name:it.name});
+  }));
+  if(!list.length) return alert('اشرح الملف الأول');
+  speechSynthesis.cancel(); const me=++run; if(pos>=list.length) pos=0;
+  for(;pos<list.length;pos++){
+    const s=list[pos];
+    $('count').textContent=`${pos+1}/${list.length} - ${s.name}`;
+    $('vimg').classList.toggle('hide',!s.img); if(s.img) $('vimg').src=s.img;
+    $('caption').textContent=s.t; $('caption').dir=s.l==='ar'?'rtl':'ltr';
+    for(const part of s.t.match(/[\s\S]{1,160}(\s|$)|[\s\S]{1,160}/g)){
+      await say(part,s.l); if(me!==run) return;
+    }
+  }
+}
+function pause(){ run++; speechSynthesis.cancel(); }
+
+/* تلخيص وخريطة وكويز */
+function material(){
+  return items.filter(x=>x.res).map(x=>x.name+':\n'+(x.res.points||x.res.lines.map(l=>l.ar)).join('\n')).join('\n\n');
+}
+async function tool(out,prompt,draw){
+  if(busy) return alert('استنى الشرح يخلص');
+  const m=material(); if(!m) return alert('اشرح الملف الأول');
+  busy=true; $(out).textContent='⏳ ...';
+  try{
+    const d=json(await ask([{type:'text',text:prompt+'\nاعتمد على المادة دي بس وغطيها كلها. رد JSON فقط.\n\n'+m}]));
+    if(!d) throw {message:'الرد مش مظبوط، دوس تاني'};
+    draw(d);
+  }catch(e){ $(out).textContent='❌ '+(e.message||'خطأ'); }
+  busy=false;
+}
+function makeSummary(){
+  tool('sumOut',`لخص في ${+$('nSum').value} نقطة بالعربي. {"summary":["..."]}`,
+    d=>$('sumOut').innerHTML='<ol>'+d.summary.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>');
+}
+function makeMap(){
+  tool('mapOut',`اعمل خريطة ذهنية فيها ${+$('nBr').value} فروع وكل فرع ${+$('nIt').value} عناصر. {"root":"...","branches":[{"title":"...","items":["..."]}]}`,
+    d=>$('mapOut').innerHTML=`<h2>${esc(d.root)}</h2>⬇<br>`+d.branches.map(b=>`<div class="branch"><b class="src">${esc(b.title)}</b>${b.items.map(x=>`<div>• ${esc(x)}</div>`).join('')}</div>`).join(''));
+}
+let quiz=[];
+function makeQuiz(){
+  tool('quizOut',`اعمل ${+$('nQ').value} سؤال اختيار من متعدد مع تفسير مفصل. correct رقم من 0 إلى 3. {"quiz":[{"q":"...","options":["","","",""],"correct":0,"why":"..."}]}`,
+    d=>{quiz=d.quiz; $('quizOut').innerHTML=quiz.map((q,i)=>`<div class="line"><b>${i+1}. ${esc(q.q)}</b>${q.options.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="answer(${i},${j})">${esc(o)}</button>`).join('')}<div id="w${i}" class="hide">💡 ${esc(q.why)}</div></div>`).join('');});
+}
+function answer(i,j){
+  const c=+quiz[i].correct;
+  $(`o${i}_${j}`).classList.add(j===c?'ok':'no'); $(`o${i}_${c}`)?.classList.add('ok');
+  $('w'+i).classList.remove('hide');
+}
 </script>
 </body>
 </html>
+```
+
+**اللي لازم تعرفه قبل ما تجرب:**
+- أنا ما شغلتش الكود ده، وكلامي قبل كده إن المشاكل "محلولة 100%" ماكانش صح. جرب بـPDF من صفحتين الأول.
+- كل صفحة بطلب، والمجاني [50 طلب في اليوم لو ما اشتريتش رصيد بـ10$](https://byoklist.com/guides/openrouter-free-models)، ومع الرصيد 1000.
+- الموديلات المجانية اللي في القايمة مش ChatGPT ولا Gemini. لو شحنت رصيد، اكتب اسم الموديل المدفوع في الخانة.
+- "الفيديو" عرض شرائح بصوت المتصفح، مش ملف فيديو ولا صوت إنسان حقيقي. جرب متصفح Edge، غالباً أصواته العربية أطبع.
+- الصور التوضيحية هي صفحات ملفك نفسها ومعاها مخطط للأفكار، مش صور جديدة مرسومة.
+- كلمة السر ظاهرة لأي حد يفتح الكود، فهي شكلية.
